@@ -1,0 +1,1470 @@
+
+/* ==========================================
+   ÓTICAS MADRY
+   Folha de estilos principal
+========================================== */
+
+
+/* ==========================================
+   1. VARIÁVEIS E CONFIGURAÇÕES GLOBAIS
+========================================== */
+
+:root {
+
+    /* Cores oficiais da identidade visual */
+    --color-primary: #ED1C24;
+    --color-primary-dark: #C9151C;
+
+    --color-white: #FFFFFF;
+    --color-black: #171717;
+    --color-gray: #666666;
+    --color-light: #F7F7F7;
+    --color-border: #EEEEEE;
+
+    /* Tipografia */
+    --font-primary: 'DM Sans', sans-serif;
+    --font-heading: 'Playfair Display', serif;
+
+    /* Medidas */
+    --container-width: 1200px;
+
+    /* Transições */
+    --transition: 0.3s ease;
+
+}
+
+
+/* ==========================================
+   2. RESET E PADRÕES GERAIS
+========================================== */
+
+/* Remove espaçamentos padrão dos navegadores */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Rolagem suave entre as seções */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+/* Configurações gerais da página */
+body {
+    font-family: var(--font-primary);
+    color: var(--color-black);
+    background-color: var(--color-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Remove decoração dos links */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Remove estilos padrão das listas */
+ul {
+    list-style: none;
+}
+
+/* Imagens responsivas */
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* Botões herdam a tipografia */
+button,
+input,
+select {
+    font: inherit;
+}
+
+/* Container centralizado */
+.container {
+    width: min(90%, var(--container-width));
+    margin: 0 auto;
+}
+
+/* Espaçamento padrão das seções */
+.section {
+    padding: 100px 0;
+}
+
+
+/* ==========================================
+   3. CABEÇALHO
+========================================== */
+
+.header {
+
+    width: 100%;
+    height: 90px;
+
+    background-color: var(--color-white);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    border-bottom: 1px solid var(--color-border);
+
+}
+
+/* Organização dos elementos do cabeçalho */
+.header-content {
+
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 35px;
+
+}
+
+/* Logo */
+.logo img {
+
+    width: 155px;
+    height: auto;
+
+    object-fit: contain;
+
+}
+
+/* Lista de navegação */
+.nav-list {
+
+    display: flex;
+    align-items: center;
+
+    gap: 32px;
+
+}
+
+/* Links do menu */
+.nav-list a {
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: var(--color-black);
+
+    transition: var(--transition);
+
+}
+
+/* Efeito ao passar o mouse */
+.nav-list a:hover {
+
+    color: var(--color-primary);
+
+}
+
+/* Botão do cabeçalho */
+.header-button {
+
+    padding: 12px 24px;
+
+    background-color: var(--color-primary);
+    color: var(--color-white);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    border-radius: 5px;
+
+    transition: var(--transition);
+
+}
+
+/* Efeito do botão */
+.header-button:hover {
+
+    background-color: var(--color-primary-dark);
+
+    transform: translateY(-2px);
+
+}
+
+/* Botão do menu mobile */
+.menu-toggle {
+
+    display: none;
+
+    background: none;
+    border: none;
+
+    cursor: pointer;
+
+}
+
+
+/* ==========================================
+   4. BANNER PRINCIPAL (HERO)
+========================================== */
+
+.hero {
+
+    min-height: 650px;
+
+    display: flex;
+    align-items: center;
+
+    background-color: var(--color-light);
+
+    position: relative;
+    overflow: hidden;
+
+}
+
+/* Organização interna do banner */
+.hero-content {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 60px;
+
+    padding-top: 65px;
+    padding-bottom: 65px;
+
+}
+
+/* Texto principal */
+.hero-text {
+
+    max-width: 560px;
+
+}
+
+/* Pequeno título acima do título principal */
+.hero-subtitle {
+
+    display: inline-block;
+
+    margin-bottom: 20px;
+
+    color: var(--color-primary);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+/* Título principal */
+.hero-text h1 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(42px, 5vw, 68px);
+
+    font-weight: 700;
+
+    line-height: 1.12;
+
+    margin-bottom: 25px;
+
+}
+
+/* Destaque vermelho no título */
+.hero-text h1 span {
+
+    display: block;
+
+    color: var(--color-primary);
+
+}
+
+/* Descrição do banner */
+.hero-text p {
+
+    max-width: 470px;
+
+    color: var(--color-gray);
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    margin-bottom: 35px;
+
+}
+
+/* Organização dos botões */
+.hero-buttons {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+}
+
+/* Estilo padrão dos botões */
+.button {
+
+    min-height: 52px;
+
+    padding: 14px 25px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 5px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+
+}
+
+/* Botão principal */
+.button-primary {
+
+    background-color: var(--color-primary);
+
+    color: var(--color-white);
+
+    border: 1px solid var(--color-primary);
+
+}
+
+/* Hover do botão principal */
+.button-primary:hover {
+
+    background-color: var(--color-primary-dark);
+
+    border-color: var(--color-primary-dark);
+
+    transform: translateY(-3px);
+
+}
+
+/* Botão secundário */
+.button-secondary {
+
+    background-color: transparent;
+
+    color: var(--color-black);
+
+    border: 1px solid #CCCCCC;
+
+}
+
+/* Hover do botão secundário */
+.button-secondary:hover {
+
+    border-color: var(--color-primary);
+
+    color: var(--color-primary);
+
+}
+
+/* Imagem principal */
+.hero-image {
+
+    width: 100%;
+    height: 480px;
+
+    position: relative;
+
+}
+
+/* Fotografia do banner */
+.hero-image img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+
+}
+
+
+/* ==========================================
+   5. RESPONSIVIDADE INICIAL
+========================================== */
+
+/* Tablets e telas menores */
+@media (max-width: 1024px) {
+
+    .header-content {
+        gap: 20px;
+    }
+
+    .nav-list {
+        gap: 18px;
+    }
+
+    .hero-content {
+        gap: 35px;
+    }
+
+    .hero-image {
+        height: 400px;
+    }
+
+}
+
+
+/* Celulares */
+@media (max-width: 768px) {
+
+    /* Cabeçalho */
+    .header {
+        height: 75px;
+    }
+
+    .logo img {
+        width: 130px;
+    }
+
+    /* Esconde a navegação inicialmente */
+    .navigation {
+        display: none;
+    }
+
+    /* Botão do menu */
+    .menu-toggle {
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 5px;
+
+        padding: 10px;
+    }
+
+    .menu-toggle span {
+        width: 25px;
+        height: 2px;
+
+        background-color: var(--color-black);
+
+        border-radius: 5px;
+    }
+
+    .header-button {
+        display: none;
+    }
+
+    /* Banner */
+    .hero {
+        min-height: auto;
+    }
+
+    .hero-content {
+
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+
+        padding-top: 65px;
+        padding-bottom: 55px;
+
+    }
+
+    .hero-text {
+        max-width: 100%;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(40px, 10vw, 54px);
+    }
+
+    .hero-text p {
+        font-size: 15px;
+    }
+
+    .hero-image {
+        height: 340px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .button {
+        width: 100%;
+    }
+
+    /* Espaçamento das seções */
+    .section {
+        padding: 70px 0;
+    }
+
+}
+
+
+/* Celulares menores */
+@media (max-width: 480px) {
+
+    .hero-content {
+        padding-top: 50px;
+    }
+
+    .hero-subtitle {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-text h1 {
+        font-size: 39px;
+    }
+
+    .hero-image {
+        height: 270px;
+    }
+
+}
+
+
+/* ==========================================
+   6. APRESENTAÇÃO DA ÓTICAS MADRY
+========================================== */
+
+.about-content {
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+    gap: 80px;
+
+}
+
+/* Imagem institucional */
+.about-image {
+    height: 430px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Texto institucional */
+.about-text {
+    max-width: 520px;
+}
+
+.section-subtitle {
+
+    display: block;
+    margin-bottom: 16px;
+
+    color: var(--color-primary);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+.about-text h2,
+.section-heading h2,
+.appointment-text h2,
+.instagram-content h2 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(32px, 4vw, 46px);
+
+    line-height: 1.2;
+
+    margin-bottom: 22px;
+
+}
+
+.about-text p {
+
+    color: var(--color-gray);
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    margin-bottom: 15px;
+
+}
+
+/* Links com destaque */
+.text-link {
+
+    display: inline-block;
+
+    margin-top: 15px;
+
+    color: var(--color-primary);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: var(--transition);
+
+}
+
+.text-link:hover {
+    color: var(--color-primary-dark);
+}
+
+
+/* ==========================================
+   7. VITRINE DE ÓCULOS
+========================================== */
+
+.collection {
+    background-color: var(--color-light);
+}
+
+/* Cabeçalho das seções */
+.section-heading {
+
+    max-width: 650px;
+
+    margin: 0 auto 50px;
+
+    text-align: center;
+
+}
+
+.section-heading h2 {
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+
+    color: var(--color-gray);
+
+    font-size: 15px;
+
+}
+
+/* Grade de produtos */
+.collection-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+
+}
+
+/* Cartão de cada categoria */
+.collection-card {
+
+    position: relative;
+
+    height: 430px;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+
+    background-color: var(--color-white);
+
+    cursor: pointer;
+
+}
+
+/* Imagem da categoria */
+.collection-card img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+
+}
+
+/* Efeito de aproximação */
+.collection-card:hover img {
+    transform: scale(1.06);
+}
+
+/* Área de texto sobre a imagem */
+.collection-card-content {
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+
+    padding: 30px 25px;
+
+    color: var(--color-white);
+
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.85)
+    );
+
+}
+
+.collection-card-content h3 {
+
+    font-family: var(--font-heading);
+
+    font-size: 27px;
+
+    margin-bottom: 5px;
+
+}
+
+.collection-card-content p {
+
+    font-size: 13px;
+
+    color: rgba(255, 255, 255, 0.9);
+
+}
+
+
+/* ==========================================
+   8. DIFERENCIAIS
+========================================== */
+
+.benefits-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+
+}
+
+.benefit-card {
+
+    padding: 40px 25px;
+
+    text-align: center;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: 8px;
+
+    transition: var(--transition);
+
+}
+
+.benefit-card:hover {
+
+    transform: translateY(-6px);
+
+    border-color: var(--color-primary);
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+
+}
+
+/* Ícones dos diferenciais */
+.benefit-icon {
+
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 22px;
+
+    border-radius: 50%;
+
+    background-color: #FFF0F0;
+
+    color: var(--color-primary);
+
+    font-size: 25px;
+
+}
+
+.benefit-card h3 {
+
+    font-size: 18px;
+
+    margin-bottom: 12px;
+
+}
+
+.benefit-card p {
+
+    color: var(--color-gray);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+
+/* ==========================================
+   9. AGENDAMENTO DE EXAMES
+========================================== */
+
+.appointment {
+
+    background-color: var(--color-light);
+
+}
+
+.appointment-content {
+
+    display: grid;
+
+    grid-template-columns: 0.9fr 1.1fr;
+
+    align-items: center;
+
+    gap: 80px;
+
+}
+
+/* Texto do agendamento */
+.appointment-text h2 {
+    max-width: 480px;
+}
+
+.appointment-text > p {
+
+    color: var(--color-gray);
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+    margin-bottom: 30px;
+
+}
+
+/* Etapas do agendamento */
+.appointment-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+
+}
+
+.appointment-info span {
+
+    color: var(--color-gray);
+
+    font-size: 14px;
+
+}
+
+.appointment-info strong {
+
+    color: var(--color-primary);
+
+    margin-right: 10px;
+
+}
+
+/* Caixa do formulário */
+.appointment-form-container {
+
+    padding: 40px;
+
+    background-color: var(--color-white);
+
+    border-radius: 10px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.05);
+
+}
+
+.appointment-form-container h3 {
+
+    font-family: var(--font-heading);
+
+    font-size: 25px;
+
+    margin-bottom: 25px;
+
+}
+
+/* Grupos dos campos */
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-bottom: 20px;
+
+}
+
+.form-group label {
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+/* Campos do formulário */
+.form-group input,
+.form-group select {
+
+    width: 100%;
+
+    height: 50px;
+
+    padding: 0 15px;
+
+    border: 1px solid #DDDDDD;
+
+    border-radius: 5px;
+
+    background-color: var(--color-white);
+
+    color: var(--color-black);
+
+    outline: none;
+
+    transition: var(--transition);
+
+}
+
+/* Destaque ao selecionar um campo */
+.form-group input:focus,
+.form-group select:focus {
+
+    border-color: var(--color-primary);
+
+    box-shadow: 0 0 0 3px rgba(237, 28, 36, 0.08);
+
+}
+
+/* Botão do formulário */
+.form-button {
+
+    width: 100%;
+
+    border: none;
+
+}
+
+/* Aviso abaixo do botão */
+.form-disclaimer {
+
+    margin-top: 15px;
+
+    color: var(--color-gray);
+
+    font-size: 11px;
+
+    text-align: center;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==========================================
+   10. UNIDADES
+========================================== */
+
+.stores {
+    background-color: var(--color-white);
+}
+
+.stores-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 30px;
+
+}
+
+/* Cartão da unidade */
+.store-card {
+
+    overflow: hidden;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: 8px;
+
+    background-color: var(--color-white);
+
+    transition: var(--transition);
+
+}
+
+.store-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.07);
+
+}
+
+/* Imagem da loja */
+.store-image {
+
+    width: 100%;
+    height: 260px;
+
+    overflow: hidden;
+
+    background-color: var(--color-light);
+
+}
+
+.store-image img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+
+}
+
+.store-card:hover .store-image img {
+    transform: scale(1.04);
+}
+
+/* Conteúdo do cartão */
+.store-content {
+
+    padding: 30px;
+
+}
+
+.store-label {
+
+    color: var(--color-primary);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+}
+
+.store-content h3 {
+
+    margin: 10px 0;
+
+    font-family: var(--font-heading);
+
+    font-size: 27px;
+
+}
+
+.store-content p {
+
+    color: var(--color-gray);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+.store-button {
+
+    width: 100%;
+
+    margin-top: 20px;
+
+}
+
+
+/* ==========================================
+   11. INSTAGRAM
+========================================== */
+
+.instagram {
+
+    padding: 90px 0;
+
+    background-color: #171717;
+
+    color: var(--color-white);
+
+}
+
+.instagram-content {
+
+    text-align: center;
+
+}
+
+.instagram-content .section-subtitle {
+    color: #FF555B;
+}
+
+.instagram-content h2 {
+
+    max-width: 650px;
+
+    margin: 0 auto 15px;
+
+}
+
+.instagram-content p {
+
+    color: #CCCCCC;
+
+    font-size: 15px;
+
+    margin-bottom: 30px;
+
+}
+
+
+/* ==========================================
+   12. RODAPÉ
+========================================== */
+
+.footer {
+
+    padding-top: 70px;
+
+    background-color: #111111;
+
+    color: var(--color-white);
+
+}
+
+.footer-content {
+
+    display: grid;
+
+    grid-template-columns: 1.5fr 1fr 1fr;
+
+    gap: 60px;
+
+    padding-bottom: 55px;
+
+}
+
+/* Logo do rodapé */
+.footer-brand img {
+
+    width: 160px;
+
+    margin-bottom: 20px;
+
+    /* A logo deve ter fundo transparente para funcionar
+       corretamente sobre o fundo escuro. */
+
+}
+
+.footer-brand p {
+
+    color: #AAAAAA;
+
+    font-size: 13px;
+
+}
+
+/* Títulos das colunas */
+.footer-content h3 {
+
+    margin-bottom: 20px;
+
+    font-size: 15px;
+
+}
+
+/* Links e contatos */
+.footer-links,
+.footer-contact {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+}
+
+.footer-links a,
+.footer-contact a,
+.footer-contact p {
+
+    color: #AAAAAA;
+
+    font-size: 13px;
+
+    transition: var(--transition);
+
+}
+
+.footer-links a:hover,
+.footer-contact a:hover {
+
+    color: var(--color-white);
+
+}
+
+/* Faixa inferior */
+.footer-bottom {
+
+    padding: 22px 5%;
+
+    border-top: 1px solid #333333;
+
+    text-align: center;
+
+}
+
+.footer-bottom p {
+
+    color: #888888;
+
+    font-size: 12px;
+
+}
+
+
+/* ==========================================
+   13. BOTÃO FLUTUANTE
+========================================== */
+
+.floating-contact {
+
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    z-index: 900;
+
+    padding: 15px 22px;
+
+    border-radius: 50px;
+
+    background-color: var(--color-primary);
+
+    color: var(--color-white);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+
+    transition: var(--transition);
+
+}
+
+.floating-contact:hover {
+
+    background-color: var(--color-primary-dark);
+
+    transform: translateY(-4px);
+
+}
+
+
+/* ==========================================
+   14. RESPONSIVIDADE DAS DEMAIS SEÇÕES
+========================================== */
+
+/* Tablets */
+@media (max-width: 1024px) {
+
+    .about-content {
+        gap: 40px;
+    }
+
+    .appointment-content {
+        gap: 40px;
+    }
+
+    .footer-content {
+        gap: 35px;
+    }
+
+}
+
+/* Tablets menores e celulares */
+@media (max-width: 768px) {
+
+    /* Apresentação */
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-image {
+        height: 320px;
+    }
+
+    /* Vitrine */
+    .collection-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .collection-card {
+        height: 350px;
+    }
+
+    /* Diferenciais */
+    .benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .benefit-card {
+        padding: 30px 20px;
+    }
+
+    /* Agendamento */
+    .appointment-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .appointment-form-container {
+        padding: 30px 22px;
+    }
+
+    /* Unidades */
+    .stores-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Rodapé */
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+}
+
+/* Celulares pequenos */
+@media (max-width: 480px) {
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .about-image {
+        height: 260px;
+    }
+
+    /* Vitrine em duas colunas */
+    .collection-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .collection-card {
+        height: 270px;
+    }
+
+    .collection-card-content {
+        padding: 15px;
+    }
+
+    .collection-card-content h3 {
+        font-size: 21px;
+    }
+
+    .collection-card-content p {
+        font-size: 11px;
+    }
+
+    /* Agendamento */
+    .appointment-form-container h3 {
+        font-size: 22px;
+    }
+
+    /* Unidades */
+    .store-image {
+        height: 220px;
+    }
+
+    .store-content {
+        padding: 22px;
+    }
+
+    /* Rodapé */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    /* Botão flutuante */
+    .floating-contact {
+        right: 15px;
+        bottom: 15px;
+        padding: 13px 18px;
+    }
+
+}
+
+/* Menu mobile aberto */
+@media (max-width: 768px) {
+
+    .navigation.active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: var(--color-white);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+        gap: 20px;
+        z-index: 999;
+    }
+
+}
