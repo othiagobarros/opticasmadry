@@ -42,9 +42,17 @@
                                       Trocar nos dois lugares!
     - Instagram ..................... seção 8, rodapé e
                                       js/unidades.js.
+    - Regras do formulário .......... js/main.js, seção 3 (todos
+                                      os campos obrigatórios,
+                                      nome com sobrenome e
+                                      máscara do WhatsApp
+                                      (61) 90000-0000).
     - Cores, fontes e espaçamentos .. css/style.css (comece pela
                                       seção 1, variáveis).
     - Logo / favicon / prévia ....... assets/logo/
+    - Página de links (bio do
+      Instagram) ...................... pasta links/
+                                        (seusite.com.br/links/)
     ============================================================
 -->
 <html lang="pt-BR">
@@ -913,24 +921,37 @@
                 <!-- Formulário de agendamento -->
                 <div class="appointment-form-container">
 
-                    <form id="appointment-form">
+                    <!-- novalidate: a validação é feita no JavaScript (seção 3 do main.js),
+                         com mensagens claras em português embaixo de cada campo -->
+                    <form id="appointment-form" novalidate>
 
                         <h3>Solicite seu agendamento</h3>
+
+                        <!-- Todos os campos são obrigatórios -->
+                        <p class="form-required-note">
+                            Todos os campos são obrigatórios.
+                        </p>
 
                         <!-- Nome do cliente -->
                         <div class="form-group">
 
                             <label for="client-name">
-                                Nome completo
+                                Nome completo <span class="required-mark" aria-hidden="true">*</span>
                             </label>
 
+                            <!-- Exige nome e sobrenome (validado no envio) -->
                             <input
                                 type="text"
                                 id="client-name"
                                 name="nome"
-                                placeholder="Digite seu nome"
+                                placeholder="Ex.: Maria Silva"
+                                autocomplete="name"
+                                aria-required="true"
+                                aria-describedby="client-name-error"
                                 required
                             >
+
+                            <p class="form-error" id="client-name-error" aria-live="polite"></p>
 
                         </div>
 
@@ -939,16 +960,26 @@
                         <div class="form-group">
 
                             <label for="client-phone">
-                                Seu WhatsApp
+                                Seu WhatsApp <span class="required-mark" aria-hidden="true">*</span>
                             </label>
 
+                            <!-- Máscara automática (61) 90000-0000 enquanto digita;
+                                 inputmode="tel" abre o teclado numérico no celular.
+                                 Sem maxlength de propósito: colar com DDI 55 precisa
+                                 entrar inteiro para a máscara limpar e limitar a 11 dígitos -->
                             <input
                                 type="tel"
                                 id="client-phone"
                                 name="telefone"
-                                placeholder="(61) 99999-9999"
+                                placeholder="(61) 90000-0000"
+                                autocomplete="tel-national"
+                                inputmode="tel"
+                                aria-required="true"
+                                aria-describedby="client-phone-error"
                                 required
                             >
+
+                            <p class="form-error" id="client-phone-error" aria-live="polite"></p>
 
                         </div>
 
@@ -957,12 +988,14 @@
                         <div class="form-group">
 
                             <label for="unit-select">
-                                Escolha a unidade
+                                Escolha a unidade <span class="required-mark" aria-hidden="true">*</span>
                             </label>
 
                             <select
                                 id="unit-select"
                                 name="unidade"
+                                aria-required="true"
+                                aria-describedby="unit-select-error"
                                 required
                             >
 
@@ -980,6 +1013,8 @@
 
                             </select>
 
+                            <p class="form-error" id="unit-select-error" aria-live="polite"></p>
+
                         </div>
 
 
@@ -987,15 +1022,19 @@
                         <div class="form-group">
 
                             <label for="appointment-date">
-                                Data preferida
+                                Data preferida <span class="required-mark" aria-hidden="true">*</span>
                             </label>
 
                             <input
                                 type="date"
                                 id="appointment-date"
                                 name="data"
+                                aria-required="true"
+                                aria-describedby="appointment-date-error"
                                 required
                             >
+
+                            <p class="form-error" id="appointment-date-error" aria-live="polite"></p>
 
                         </div>
 
@@ -1004,12 +1043,14 @@
                         <div class="form-group">
 
                             <label for="appointment-time">
-                                Horário preferido
+                                Horário preferido <span class="required-mark" aria-hidden="true">*</span>
                             </label>
 
                             <select
                                 id="appointment-time"
                                 name="horario"
+                                aria-required="true"
+                                aria-describedby="appointment-time-error"
                                 required
                             >
 
@@ -1030,6 +1071,8 @@
                                 </option>
 
                             </select>
+
+                            <p class="form-error" id="appointment-time-error" aria-live="polite"></p>
 
                         </div>
 
@@ -1274,6 +1317,9 @@
                 <a href="#colecao">Óculos</a>
                 <a href="#agendamento">Exame de vista</a>
                 <a href="#unidades">Nossas lojas</a>
+
+                <!-- Página de links da bio do Instagram (pasta links/) -->
+                <a href="links/">Links</a>
 
             </div>
 

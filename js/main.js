@@ -7,6 +7,9 @@
    1. Menu mobile (abrir/fechar no celular)
    2. Data mínima do agendamento
    3. Formulário de agendamento -> WhatsApp
+      (todos os campos obrigatórios, nome com
+      sobrenome, máscara (61) 90000-0000 e
+      mensagens de erro em português)
       3.1 Botões dos optometristas (pré-seleção
           da unidade no formulário)
    4. Ano automático no rodapé
@@ -92,10 +95,269 @@ if (dateInput) {
 
 /* =========================================
    3. FORMULÁRIO DE AGENDAMENTO
+   Todos os campos são obrigatórios: nome
+   (com sobrenome), WhatsApp do cliente,
+   unidade, data preferida e período.
+   Se faltar algo, mostra a mensagem em
+   português embaixo do campo e NÃO abre
+   o WhatsApp.
 ========================================= */
 
 const appointmentForm = document.getElementById("appointment-form");
+const nameInput = document.getElementById("client-name");
+const phoneInput = document.getElementById("client-phone");
+const unitSelect = document.getElementById("unit-select");
+const timeSelect = document.getElementById("appointment-time");
 
+// Mostra a mensagem de erro embaixo do campo e marca a borda vermelha
+function mostrarErro(campo, mensagem) {
+
+    const erro = document.getElementById(campo.id + "-error");
+
+    campo.classList.add("is-invalid");
+    campo.setAttribute("aria-invalid", "true");
+
+    if (erro) {
+        erro.textContent = mensagem;
+        erro.classList.add("is-visible");
+    }
+
+}
+
+// Limpa a mensagem de erro e a borda vermelha do campo
+function limparErro(campo) {
+
+    const erro = document.getElementById(campo.id + "-error");
+
+    campo.classList.remove("is-invalid");
+    campo.removeAttribute("aria-invalid");
+    campo.setCustomValidity("");
+
+    if (erro) {
+        erro.textContent = "";
+        erro.classList.remove("is-visible");
+    }
+
+}
+
+/* -----------------------------------------
+   3.0.1 NOME COM SOBRENOME
+   Exige pelo menos duas palavras (nome +
+   sobrenome), aceita nomes compostos e
+   ignora espaços extras. Ex.: "Maria
+   Silva" e "Maria de Souza" passam;
+   só "Maria" não passa.
+----------------------------------------- */
+
+// Devolve o nome com espaços normalizados (sem espaços extras)
+function normalizarNome(valor) {
+
+    return valor.trim().replace(/\s+/g, " ");
+
+}
+
+// Confere se o nome tem nome + sobrenome
+function nomeTemSobrenome(valor) {
+
+    // Palavras só com letras (acentos e hífen são aceitos)
+    const palavras = normalizarNome(valor)
+        .split(" ")
+        .filter(palavra => /[A-Za-zÀ-ÖØ-öø-ÿ]/.test(palavra));
+
+    if (palavras.length < 2) {
+        return false;
+    }
+
+    const conectores = ["de", "da", "do", "das", "dos", "e"];
+
+    // Palavras significativas: pelo menos 2 letras e sem ser conector.
+    // Assim "Maria e Silva" e "Maria de Souza" passam normalmente.
+    const significativas = palavras.filter(palavra => {
+        const letras = palavra.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, "");
+        return letras.length >= 2 && !conectores.includes(palavra.toLowerCase());
+    });
+
+    // Não aceita terminar em conector ("Maria de" ainda falta o sobrenome)
+    const ultimaPalavra = palavras[palavras.length - 1].toLowerCase();
+
+    return significativas.length >= 2 && !conectores.includes(ultimaPalavra);
+
+}
+
+/* -----------------------------------------
+   3.0.2 MÁSCARA DO WHATSAPP
+   Formata enquanto digita no padrão
+   (61) 90000-0000: DDD entre parênteses,
+   espaço, 5 dígitos, hífen, 4 dígitos.
+   Aceita colar com ou sem formatação e
+   com ou sem o DDI 55. Limite: 11 dígitos.
+----------------------------------------- */
+
+// Extrai só os dígitos, removendo o DDI 55 quando ele vem colado
+function extrairDigitosTelefone(valor) {
+
+    let digitos = valor.replace(/\D/g, "");
+
+    // Colou com DDI (ex.: +55 61 90000-0000): remove o 55 do início
+    if (digitos.length > 11 && digitos.startsWith("55")) {
+        digitos = digitos.slice(2);
+    }
+
+    // Limita a 11 dígitos (DDD + celular com 9 dígitos)
+    return digitos.slice(0, 11);
+
+}
+
+// Monta a máscara progressiva (61) 90000-0000 a partir dos dígitos
+function formatarTelefone(digitos) {
+
+    if (digitos.length === 0) {
+        return "";
+    }
+
+    if (digitos.length <= 2) {
+        return "(" + digitos;
+    }
+
+    if (digitos.length <= 7) {
+        return "(" + digitos.slice(0, 2) + ") " + digitos.slice(2);
+    }
+
+    return "(" + digitos.slice(0, 2) + ") " +
+        digitos.slice(2, 7) + "-" + digitos.slice(7);
+
+}
+
+// Aplica a máscara a cada digitação, mantendo o cursor no lugar
+if (phoneInput) {
+
+    phoneInput.addEventListener("input", () => {
+
+        // Conta quantos dígitos havia antes do cursor
+        const cursor = phoneInput.selectionStart || 0;
+        const digitosAntesDoCursor = extrairDigitosTelefone(
+            phoneInput.value.slice(0, cursor)
+        ).length;
+
+        const digitos = extrairDigitosTelefone(phoneInput.value);
+        phoneInput.value = formatarTelefone(digitos);
+
+        // Reposiciona o cursor depois do mesmo número de dígitos
+        let posicao = 0;
+        let contados = 0;
+
+        while (posicao < phoneInput.value.length && contados < digitosAntesDoCursor) {
+            if (/\d/.test(phoneInput.value[posicao])) {
+                contados++;
+            }
+            posicao++;
+        }
+
+        phoneInput.setSelectionRange(posicao, posicao);
+
+        // Se já completou os 11 dígitos, some o erro
+        if (digitos.length === 11) {
+            limparErro(phoneInput);
+        }
+
+    });
+
+    // Ao sair do campo, deixa o número já formatado
+    phoneInput.addEventListener("blur", () => {
+        phoneInput.value = formatarTelefone(
+            extrairDigitosTelefone(phoneInput.value)
+        );
+    });
+
+}
+
+// Ao corrigir um campo, o erro dele some na hora
+[nameInput, unitSelect, dateInput, timeSelect].forEach(campo => {
+
+    if (!campo) {
+        return;
+    }
+
+    campo.addEventListener("input", () => limparErro(campo));
+    campo.addEventListener("change", () => limparErro(campo));
+
+});
+
+// Valida todos os campos; devolve o primeiro campo inválido (ou null)
+function validarFormulario() {
+
+    let primeiroInvalido = null;
+
+    // Registra o erro do campo e guarda o primeiro para focar nele
+    function registrarErro(campo, mensagem) {
+        mostrarErro(campo, mensagem);
+        if (!primeiroInvalido) {
+            primeiroInvalido = campo;
+        }
+    }
+
+    // Nome: obrigatório e com sobrenome
+    if (!nomeTemSobrenome(nameInput.value)) {
+        registrarErro(
+            nameInput,
+            "Digite seu nome e sobrenome (ex.: Maria Silva)."
+        );
+    } else {
+        limparErro(nameInput);
+    }
+
+    // WhatsApp: obrigatório e completo (11 dígitos com DDD)
+    const digitosTelefone = extrairDigitosTelefone(phoneInput.value);
+
+    if (digitosTelefone.length !== 11 || digitosTelefone.startsWith("0")) {
+        registrarErro(
+            phoneInput,
+            "Digite seu WhatsApp completo com DDD, no padrão (61) 90000-0000."
+        );
+    } else {
+        limparErro(phoneInput);
+    }
+
+    // Unidade: obrigatória
+    if (!unitSelect.value) {
+        registrarErro(
+            unitSelect,
+            "Selecione a unidade onde quer fazer o exame."
+        );
+    } else {
+        limparErro(unitSelect);
+    }
+
+    // Data preferida: obrigatória e a partir de hoje
+    if (!dateInput.value) {
+        registrarErro(
+            dateInput,
+            "Escolha a data preferida para o exame."
+        );
+    } else if (dateInput.min && dateInput.value < dateInput.min) {
+        registrarErro(
+            dateInput,
+            "Escolha uma data a partir de hoje."
+        );
+    } else {
+        limparErro(dateInput);
+    }
+
+    // Período: obrigatório
+    if (!timeSelect.value) {
+        registrarErro(
+            timeSelect,
+            "Selecione o período preferido (manhã, tarde ou a combinar)."
+        );
+    } else {
+        limparErro(timeSelect);
+    }
+
+    return primeiroInvalido;
+
+}
+
+// Envio do formulário: só abre o WhatsApp se estiver tudo preenchido
 if (appointmentForm) {
 
     appointmentForm.addEventListener("submit", event => {
@@ -103,12 +365,34 @@ if (appointmentForm) {
         // Evita o envio tradicional do formulário
         event.preventDefault();
 
-        // Captura os campos preenchidos
-        const nome = document.getElementById("client-name").value.trim();
-        const telefone = document.getElementById("client-phone").value.trim();
-        const unidadeId = document.getElementById("unit-select").value;
-        const data = document.getElementById("appointment-date").value;
-        const horario = document.getElementById("appointment-time").value;
+        // Valida todos os campos obrigatórios antes de qualquer envio
+        const campoInvalido = validarFormulario();
+
+        if (campoInvalido) {
+
+            // Leva a pessoa até o primeiro campo que falta corrigir
+            campoInvalido.focus();
+            campoInvalido.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            // Sem abrir o WhatsApp enquanto faltar algo
+            return;
+
+        }
+
+        // Captura os campos já validados e normalizados
+        const nome = normalizarNome(nameInput.value);
+        const telefone = formatarTelefone(
+            extrairDigitosTelefone(phoneInput.value)
+        );
+        const unidadeId = unitSelect.value;
+        const data = dateInput.value;
+        const horario = timeSelect.value;
+
+        // Deixa o campo do telefone exibindo a máscara final
+        phoneInput.value = telefone;
 
         // Procura a unidade selecionada no cadastro unidades.js
         const unidadeSelecionada = unidades.find(unidade => {
@@ -118,10 +402,8 @@ if (appointmentForm) {
         // Verifica se a unidade existe
         if (!unidadeSelecionada) {
 
-            const unitSelect = document.getElementById("unit-select");
-            unitSelect.setCustomValidity("Por favor, selecione uma unidade válida.");
-            unitSelect.reportValidity();
-            unitSelect.addEventListener("change", () => unitSelect.setCustomValidity(""), { once: true });
+            mostrarErro(unitSelect, "Por favor, selecione uma unidade válida.");
+            unitSelect.focus();
             return;
 
         }
@@ -129,8 +411,7 @@ if (appointmentForm) {
         // Formata a data para o padrão brasileiro
         const dataFormatada = data.split("-").reverse().join("/");
 
-        // Monta a mensagem que será enviada pelo WhatsApp.
-        // Para mudar o texto que chega na loja, editar aqui.
+        // Monta a mensagem que será enviada pelo WhatsApp
         const mensagem = `
 Olá! Gostaria de solicitar um agendamento de exame de vista.
 
@@ -174,7 +455,8 @@ document.querySelectorAll("[data-optometrist-book]").forEach(function (botao) {
 
         if (unidade && unitSelect) {
             unitSelect.value = unidade;
-            unitSelect.setCustomValidity("");
+            // Limpa qualquer erro da unidade ao pré-selecionar pelo card
+            limparErro(unitSelect);
         }
 
     });

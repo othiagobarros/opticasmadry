@@ -1,0 +1,100 @@
+ÓTICAS MADRY — PACOTE COMPLETO (SITE + PÁGINA DE LINKS)
+========================================================
+
+Um pacote só, para publicar tudo no MESMO domínio:
+
+  seusite.com.br/ ......... site completo
+  seusite.com.br/links/ ... página de links (bio do Instagram)
+
+ESTRUTURA DOS ARQUIVOS
+----------------------
+index.html ............ site: página principal (todas as seções)
+css/style.css ......... site: estilos (cores, fontes, layout, celular)
+js/unidades.js ........ site: endereços e WhatsApp das duas lojas
+js/main.js ............ site: menu, formulário, álbuns e animações
+assets/img/ ........... site: fotos (hero, equipe, optometristas, lojas)
+assets/img/albuns/ .... site: fotos dos álbuns (femininos, masculinos,
+                        infantil e sol)
+assets/logo/ .......... site: logo, logo branca (rodapé), favicon,
+                        prévia de compartilhamento (og-image.jpg,
+                        1200x630) e logos das marcas da faixa
+                        (G'beyou e Gullfoss)
+
+links/index.html ...... página de links: textos, botões e links
+links/css/style.css ... página de links: estilos (cores, botões)
+links/js/main.js ...... página de links: script (hoje só comentado;
+                        os botões são links diretos)
+links/assets/ ......... página de links: capa, logo, favicon,
+                        prévia de compartilhamento e logos das
+                        marcas (G'beyou e Gullfoss)
+
+Todos os códigos — do site e da página de links — estão
+comentados em português, seção por seção e função por função,
+com indicações de onde trocar foto, texto, WhatsApp e endereço.
+Comece pelo comentário no topo de cada index.html.
+
+COMO PUBLICAR
+-------------
+Envie todos os arquivos e pastas mantendo esta estrutura
+(index.html do site na raiz e a pasta links/ dentro dela)
+para a hospedagem — funciona em hospedagem comum e no
+GitHub Pages. Depois, coloque seusite.com.br/links/ na bio
+do Instagram @opticasmadry.
+
+O botão "Ver o site completo" da página de links aponta para
+"../" (a raiz do domínio) e o rodapé do site tem um link
+"Links" para links/ — os dois já funcionam em qualquer
+domínio, sem trocar nada quando o endereço final for definido.
+
+PRÉVIA AO COMPARTILHAR (QUANDO O DOMÍNIO ESTIVER DEFINIDO)
+----------------------------------------------------------
+As imagens de prévia estão com caminho relativo. Quando o
+domínio final estiver no ar, troque para a URL completa:
+
+- Site (index.html): og:image e twitter:image para
+  https://www.seudominio.com.br/assets/logo/og-image.jpg
+- Links (links/index.html): og:image para
+  https://www.seudominio.com.br/links/assets/preview-compartilhamento.jpg
+
+Assim a prévia aparece certinha ao compartilhar no WhatsApp.
+
+ONDE TROCAR O QUÊ
+-----------------
+WhatsApp / endereços:
+- Site: js/unidades.js (formulário) E index.html, seção 7
+  "Localização" (texto e links wa.me). Trocar nos dois lugares!
+- Links: links/index.html — procure o número e substitua em
+  todos os lugares onde aparece.
+
+Textos e títulos:
+- Direto no index.html de cada um, na seção correspondente
+  (cada seção tem um cabeçalho comentado com o nome).
+
+Fotos:
+- Site: assets/img/ (hero, equipe, optometristas, lojas) e
+  assets/img/albuns/ (fotos de cada álbum; a lista fica em
+  js/main.js, lista "albuns").
+- Links: links/assets/capa-fachada.jpg (capa) e
+  links/assets/logo-madry.png (avatar).
+
+Cores e fontes:
+- Site: css/style.css (comece pela seção 1, variáveis).
+- Links: links/css/style.css (variáveis no topo).
+
+FORMULÁRIO DE AGENDAMENTO (SITE)
+--------------------------------
+Todos os campos são obrigatórios (nome com sobrenome,
+WhatsApp, unidade, data preferida e período). O WhatsApp
+é formatado automaticamente no padrão (61) 90000-0000
+enquanto a pessoa digita, aceita colar com ou sem o
+DDI 55, e o envio só abre o WhatsApp da unidade quando
+está tudo preenchido — senão, mostra o que falta embaixo
+de cada campo. As regras ficam em js/main.js, seção 3.
+
+CONTATOS
+--------
+Loja 1 (Quadra 205): WhatsApp (61) 3686-6855 — 556136866855
+                     Optometrista: Hélio Gomes
+Loja 2 (Quadra 109): WhatsApp (61) 3333-0261 — 556133330261
+                     Optometrista: Mércia Gomes
+Instagram: @opticasmadry

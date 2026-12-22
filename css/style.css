@@ -1049,6 +1049,60 @@ select {
 }
 
 
+/* Nota de que todos os campos são obrigatórios */
+.form-required-note {
+
+    margin: -12px 0 20px;
+
+    color: #555555;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+/* Asterisco vermelho ao lado do nome de cada campo */
+.form-group label .required-mark {
+
+    color: #C9151C;
+
+    font-weight: 700;
+
+}
+
+/* Mensagem de erro embaixo do campo que falta ou está inválido */
+.form-error {
+
+    display: none;
+
+    color: #B00020;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+}
+
+.form-error.is-visible {
+
+    display: block;
+
+}
+
+/* Borda vermelha no campo inválido (some ao corrigir) */
+.form-group input.is-invalid,
+.form-group select.is-invalid {
+
+    border-color: #C9151C;
+
+    box-shadow: 0 0 0 3px rgba(201, 21, 28, 0.12);
+
+}
+
+
 /* ==========================================
    10. UNIDADES
 ========================================== */
