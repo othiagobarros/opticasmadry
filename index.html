@@ -1,21 +1,92 @@
 
 <!DOCTYPE html>
+<!--
+    ============================================================
+    ÓTICAS MADRY — PÁGINA PRINCIPAL (index.html)
+    ============================================================
+    Estrutura do site (cada seção tem um cabeçalho numerado
+    igual a este, é só procurar pelo nome):
+
+      1. Cabeçalho e navegação ....... logo + menu
+      2. Banner principal (hero) ..... título, botões e a foto
+                                       da equipe na fachada
+      3. Apresentação da ótica ....... "Conheça a Madry"
+      4. Vitrine de óculos ........... 4 categorias + álbuns
+         Faixa de marcas ............. logos G'beyou e Gullfoss
+      5. Diferenciais ................ "Por que escolher a Madry?"
+         Exame com o optometrista .... Hélio Gomes e Mércia Gomes
+      6. Agendamento ................. formulário -> WhatsApp
+      7. Localização ................. as duas unidades
+      8. Instagram ................... chamada para o perfil
+      9. Rodapé
+         Mini álbum .................. janela das fotos (lightbox)
+     10. Botão flutuante de contato
+     11. Arquivos JavaScript
+
+    ONDE EDITAR O QUÊ:
+    - Textos e títulos .............. direto neste arquivo, na
+                                      seção correspondente.
+    - Foto do hero .................. seção 2, arquivo
+                                      assets/img/fachada-equipe-madry.jpg
+                                      (manter proporção 4:3 paisagem
+                                      para não cortar ninguém).
+    - Foto "Conheça a Madry" ........ seção 3,
+                                      assets/img/equipe-madry.jpg
+    - Capas das categorias .......... seção 4 (um <img> por card).
+    - Fotos dentro dos álbuns ....... js/main.js, lista "albuns".
+    - Fotos dos optometristas ....... seção "Exame com o
+                                      optometrista" (assets/img/).
+    - Endereços e WhatsApp das lojas  seção 7 (texto e links
+                                      wa.me) E js/unidades.js
+                                      (usado pelo formulário).
+                                      Trocar nos dois lugares!
+    - Instagram ..................... seção 8, rodapé e
+                                      js/unidades.js.
+    - Cores, fontes e espaçamentos .. css/style.css (comece pela
+                                      seção 1, variáveis).
+    - Logo / favicon / prévia ....... assets/logo/
+    ============================================================
+-->
 <html lang="pt-BR">
 
 <head>
     <!-- Configurações básicas do documento -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light">
+    <!-- Favicon: óculos da logo sobre o vermelho da marca -->
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/logo/favicon.png">
+    <link rel="apple-touch-icon" href="assets/logo/favicon.png">
 
     <!-- SEO básico -->
     <meta name="description" content="Óticas Madry: encontre seus óculos ideais e agende seu exame de vista em uma de nossas unidades no Recanto das Emas, DF.">
+
+    <!-- Prévia de compartilhamento (WhatsApp, Instagram, Facebook etc.).
+         Quando o domínio final estiver no ar, trocar o og:image e o
+         twitter:image para a URL completa, ex.:
+         https://www.seudominio.com.br/assets/logo/og-image.jpg -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Óticas Madry">
+    <meta property="og:title" content="Óticas Madry | Enxergue o mundo do seu jeito">
+    <meta property="og:description" content="Encontre seus óculos ideais e agende seu exame de vista em uma de nossas unidades no Recanto das Emas, DF.">
+    <meta property="og:image" content="assets/logo/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Óticas Madry — Enxergue o mundo do seu jeito. Recanto das Emas - DF.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Óticas Madry | Enxergue o mundo do seu jeito">
+    <meta name="twitter:description" content="Encontre seus óculos ideais e agende seu exame de vista em uma de nossas unidades no Recanto das Emas, DF.">
+    <meta name="twitter:image" content="assets/logo/og-image.jpg">
+    <meta name="twitter:image:alt" content="Óticas Madry — Enxergue o mundo do seu jeito. Recanto das Emas - DF.">
 
     <meta name="theme-color" content="#ED1C24">
 
     <!-- Título exibido na aba do navegador -->
     <title>Óticas Madry | Enxergue seu melhor</title>
 
-    <!-- Importação da folha de estilos -->
+    <!-- Folha de estilos principal -->
     <link rel="stylesheet" href="css/style.css">
 
     <!-- Fontes do projeto -->
@@ -140,12 +211,17 @@
 
                 </div>
 
-                <!-- Imagem principal do banner -->
+                <!-- Imagem principal do banner: equipe em frente à fachada.
+                     Para trocar a foto, substitua o arquivo
+                     assets/img/fachada-equipe-madry.jpg por outra em
+                     paisagem 4:3 (ou ajuste o src abaixo e o alt). -->
                 <div class="hero-image">
 
                     <img
-                        src="assets/img/hero-oticas.jpeg"
-                        alt="Óculos de grau e acessórios da Óticas Madry"
+                        src="assets/img/fachada-equipe-madry.jpg"
+                        alt="Equipe da Óticas Madry em frente à fachada da loja"
+                        width="1800"
+                        height="1350"
                     >
 
                 </div>
@@ -155,6 +231,9 @@
         </section>
 
 
+        <!-- Divisor decorativo entre seções -->
+        <div class="section-divider" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M2 8.5 3.2 5.6A1.5 1.5 0 0 1 4.6 4.7h14.8a1.5 1.5 0 0 1 1.4.9L22 8.5"/><rect x="2" y="8.5" width="8.6" height="7.5" rx="3.2"/><rect x="13.4" y="8.5" width="8.6" height="7.5" rx="3.2"/><path d="M10.6 11.2c.5-.8 2.3-.8 2.8 0"/></svg></span></div>
+
         <!-- ==========================================
              3. APRESENTAÇÃO DA ÓTICA
         =========================================== -->
@@ -163,12 +242,14 @@
 
             <div class="container about-content">
 
-                <!-- Imagem institucional -->
+                <!-- Imagem institucional: foto da equipe.
+                     Para trocar, substitua assets/img/equipe-madry.jpg
+                     (paisagem 4:3) ou ajuste o src e o alt abaixo. -->
                 <div class="about-image">
 
                     <img
-                        src="assets/img/loja-madry.jpeg"
-                        alt="Ambiente da Óticas Madry"
+                        src="assets/img/equipe-madry.jpg"
+                        alt="Equipe da Óticas Madry reunida dentro da loja"
                         loading="lazy"
                     >
 
@@ -208,6 +289,9 @@
         </section>
 
 
+        <!-- Divisor decorativo entre seções -->
+        <div class="section-divider" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M2 8.5 3.2 5.6A1.5 1.5 0 0 1 4.6 4.7h14.8a1.5 1.5 0 0 1 1.4.9L22 8.5"/><rect x="2" y="8.5" width="8.6" height="7.5" rx="3.2"/><rect x="13.4" y="8.5" width="8.6" height="7.5" rx="3.2"/><path d="M10.6 11.2c.5-.8 2.3-.8 2.8 0"/></svg></span></div>
+
         <!-- ==========================================
              4. VITRINE DE ÓCULOS
         =========================================== -->
@@ -233,61 +317,107 @@
 
                 </div>
 
-                <!-- Categorias de produtos -->
+                <!-- Categorias de produtos: cada "Ver mais"
+                     abre o mini álbum da categoria -->
                 <div class="collection-grid">
 
-                    <!-- Categoria 1 -->
+                    <!-- Categoria: Femininos -->
                     <article class="collection-card">
 
-                        <img
-                            src="assets/img/oculos-feminino.jpg"
-                            alt="Armações de óculos femininos"
-                            loading="lazy"
-                        >
+                        <button type="button" class="collection-media collection-media--femininos" data-album="femininos" aria-haspopup="dialog" aria-label="Ver álbum de femininos">
+                            <img
+                                src="assets/img/albuns/femininos/feminino-4.jpg"
+                                alt="Modelo sorrindo com armação feminina preta"
+                                loading="lazy"
+                            >
+                        </button>
 
                         <div class="collection-card-content">
 
-                            <h3>Feminino</h3>
+                            <h3>Femininos</h3>
 
                             <p>
                                 Elegância e personalidade em cada detalhe.
                             </p>
 
+                            <button type="button" class="collection-button" data-album="femininos" aria-haspopup="dialog">
+                                Ver mais
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
+                            </button>
+
                         </div>
 
                     </article>
 
 
-                    <!-- Categoria 2 -->
+                    <!-- Categoria: Masculinos -->
                     <article class="collection-card">
 
-                        <img
-                            src="assets/img/oculos-masculino.jpg"
-                            alt="Armações de óculos masculinos"
-                            loading="lazy"
-                        >
+                        <button type="button" class="collection-media collection-media--masculinos" data-album="masculinos" aria-haspopup="dialog" aria-label="Ver álbum de masculinos">
+                            <img
+                                src="assets/img/albuns/masculinos/masculino-5.jpg"
+                                alt="Modelo masculino usando armação de grau retangular"
+                                loading="lazy"
+                            >
+                        </button>
 
                         <div class="collection-card-content">
 
-                            <h3>Masculino</h3>
+                            <h3>Masculinos</h3>
 
                             <p>
                                 Estilo e autenticidade para todos os momentos.
                             </p>
 
+                            <button type="button" class="collection-button" data-album="masculinos" aria-haspopup="dialog">
+                                Ver mais
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
+                            </button>
+
                         </div>
 
                     </article>
 
 
-                    <!-- Categoria 3 -->
+                    <!-- Categoria: Infantil -->
                     <article class="collection-card">
 
-                        <img
-                            src="assets/img/oculos-solar.jpg"
-                            alt="Óculos de sol"
-                            loading="lazy"
-                        >
+                        <button type="button" class="collection-media collection-media--infantil" data-album="infantil" aria-haspopup="dialog" aria-label="Ver álbum infantil">
+                            <img
+                                src="assets/img/albuns/infantil/infantil-2.jpg"
+                                alt="Menino de moletom vermelho sorrindo com armação infantil transparente"
+                                loading="lazy"
+                            >
+                        </button>
+
+                        <div class="collection-card-content">
+
+                            <h3>Infantil</h3>
+
+                            <p>
+                                Armações leves e resistentes para os pequenos.
+                            </p>
+
+                            <button type="button" class="collection-button" data-album="infantil" aria-haspopup="dialog">
+                                Ver mais
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Categoria: Óculos de sol -->
+                    <article class="collection-card">
+
+                        <button type="button" class="collection-media collection-media--sol" data-album="sol" aria-haspopup="dialog" aria-label="Ver álbum de óculos de sol">
+                            <img
+                                src="assets/img/albuns/sol/sol-7.jpg"
+                                alt="Modelo sorrindo de camiseta vermelha da Madry com óculos de sol redondo dourado"
+                                loading="lazy"
+                            >
+                        </button>
 
                         <div class="collection-card-content">
 
@@ -297,16 +427,214 @@
                                 Personalidade e proteção para o seu dia.
                             </p>
 
+                            <button type="button" class="collection-button" data-album="sol" aria-haspopup="dialog">
+                                Ver mais
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
+                            </button>
+
                         </div>
 
                     </article>
 
                 </div>
 
+                <!-- Aviso de prévia: vale para todos os álbuns -->
+                <p class="collection-note">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                    <span>
+                        <strong>Prévia de modelos:</strong> a disponibilidade pode variar e alguns
+                        modelos podem não estar na loja no momento. Para ver mais modelos,
+                        <a href="#unidades">visite nossas lojas</a>.
+                    </span>
+                </p>
+
             </div>
 
         </section>
 
+
+        <!-- ==========================================
+             FAIXA DE MARCAS
+             G'beyou (marca própria) e Gullfoss
+             passando em loop entre a vitrine e
+             os diferenciais. As repetições do loop
+             são decorativas (aria-hidden).
+        =========================================== -->
+
+        <div class="brands-band">
+            <div class="brands-viewport">
+                <div class="brands-track">
+                    <div class="brands-group">
+                        <div class="brands-item">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="G'beyou Eyewear" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="Gullfoss" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                    <div class="brands-group" aria-hidden="true">
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                    </div>
+<div class="brands-group" aria-hidden="true">
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                    </div>
+<div class="brands-group" aria-hidden="true">
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gbeyou"><img src="assets/logo/gbeyou-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                        <div class="brands-item" aria-hidden="true">
+                            <span class="brands-logo brands-logo--gullfoss"><img src="assets/logo/gullfoss-dourada.png" alt="" loading="lazy"></span>
+                            <span class="brands-separator" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- ==========================================
              5. DIFERENCIAIS DA MADRY
@@ -333,8 +661,9 @@
                     <!-- Diferencial 1 -->
                     <article class="benefit-card">
 
-                        <div class="benefit-icon">
-                            <i class="icon-eye"></i>
+                        <div class="benefit-icon" aria-hidden="true">
+                            <!-- Olho: cuidado com a visão -->
+                            <svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
                         </div>
 
                         <h3>Cuidado com sua visão</h3>
@@ -349,8 +678,9 @@
                     <!-- Diferencial 2 -->
                     <article class="benefit-card">
 
-                        <div class="benefit-icon">
-                            <i class="icon-glasses"></i>
+                        <div class="benefit-icon" aria-hidden="true">
+                            <!-- Óculos: duas lentes, ponte e hastes -->
+                            <svg viewBox="0 0 24 24"><path d="M2 8.5 3.2 5.6A1.5 1.5 0 0 1 4.6 4.7h14.8a1.5 1.5 0 0 1 1.4.9L22 8.5"/><rect x="2" y="8.5" width="8.6" height="7.5" rx="3.2"/><rect x="13.4" y="8.5" width="8.6" height="7.5" rx="3.2"/><path d="M10.6 11.2c.5-.8 2.3-.8 2.8 0"/></svg>
                         </div>
 
                         <h3>Variedade de estilos</h3>
@@ -365,8 +695,9 @@
                     <!-- Diferencial 3 -->
                     <article class="benefit-card">
 
-                        <div class="benefit-icon">
-                            <i class="icon-heart"></i>
+                        <div class="benefit-icon" aria-hidden="true">
+                            <!-- Coração: atendimento próximo -->
+                            <svg viewBox="0 0 24 24"><path d="M12 20.3C6.9 16.4 3.6 13.2 3.6 9.7 3.6 7.1 5.6 5 8.1 5c1.6 0 3.1.8 3.9 2.1C12.8 5.8 14.3 5 15.9 5c2.5 0 4.5 2.1 4.5 4.7 0 3.5-3.3 6.7-8.4 10.6Z"/></svg>
                         </div>
 
                         <h3>Atendimento próximo</h3>
@@ -383,6 +714,158 @@
 
         </section>
 
+
+        <!-- Divisor decorativo entre seções -->
+        <div class="section-divider" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M2 8.5 3.2 5.6A1.5 1.5 0 0 1 4.6 4.7h14.8a1.5 1.5 0 0 1 1.4.9L22 8.5"/><rect x="2" y="8.5" width="8.6" height="7.5" rx="3.2"/><rect x="13.4" y="8.5" width="8.6" height="7.5" rx="3.2"/><path d="M10.6 11.2c.5-.8 2.3-.8 2.8 0"/></svg></span></div>
+
+        <!-- ==========================================
+             EXAME DE VISTA COM O OPTOMETRISTA
+             (imediatamente antes do agendamento)
+        =========================================== -->
+
+        <section class="optometrist section" id="optometrista">
+
+            <div class="container optometrist-content">
+
+                <!-- Texto sobre o exame -->
+                <div class="optometrist-text">
+
+                    <span class="section-subtitle">
+                        EXAME DE VISTA
+                    </span>
+
+                    <h2>
+                        Cuidado profissional com a sua visão.
+                    </h2>
+
+                    <p>
+                        Na Óticas Madry, você agenda seu exame de vista
+                        com um dos nossos optometristas e, depois, escolhe
+                        seus óculos com a ajuda da nossa equipe — tudo
+                        em um só lugar.
+                    </p>
+
+                    <div class="optometrist-list">
+
+                        <!-- Item 1: avaliação -->
+                        <div class="optometrist-item">
+
+                            <div class="optometrist-icon" aria-hidden="true">
+                                <!-- Olho: avaliação da acuidade visual -->
+                                <svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </div>
+
+                            <div>
+                                <h3>Avaliação da acuidade visual</h3>
+                                <p>
+                                    Leitura da tabela optométrica, como a da
+                                    foto, para avaliar como você enxerga.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <!-- Item 2: orientação -->
+                        <div class="optometrist-item">
+
+                            <div class="optometrist-icon" aria-hidden="true">
+                                <!-- Óculos: escolha de lentes e armação -->
+                                <svg viewBox="0 0 24 24"><path d="M2 8.5 3.2 5.6A1.5 1.5 0 0 1 4.6 4.7h14.8a1.5 1.5 0 0 1 1.4.9L22 8.5"/><rect x="2" y="8.5" width="8.6" height="7.5" rx="3.2"/><rect x="13.4" y="8.5" width="8.6" height="7.5" rx="3.2"/><path d="M10.6 11.2c.5-.8 2.3-.8 2.8 0"/></svg>
+                            </div>
+
+                            <div>
+                                <h3>Orientação para escolher seus óculos</h3>
+                                <p>
+                                    Depois do exame, nossa equipe ajuda você a
+                                    escolher as lentes e a armação que combinam
+                                    com seu estilo e sua rotina.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <!-- Item 3: agendamento -->
+                        <div class="optometrist-item">
+
+                            <div class="optometrist-icon" aria-hidden="true">
+                                <!-- Calendário: agendamento simples -->
+                                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 16 2 2 4-4"/></svg>
+                            </div>
+
+                            <div>
+                                <h3>Agendamento simples</h3>
+                                <p>
+                                    Solicite pelo WhatsApp da unidade escolhida
+                                    e aguarde a confirmação da disponibilidade.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Dois optometristas lado a lado: Hélio Gomes na
+                     Loja 1 (Quadra 205) e Mércia Gomes na Loja 2
+                     (Quadra 109). O data-unit de cada botão já
+                     pré-seleciona a unidade no formulário. -->
+                <div class="optometrist-duo">
+
+                    <!-- Optometrista 1: Hélio Gomes (foto real) -->
+                    <article class="optometrist-card">
+
+                        <div class="optometrist-card-media">
+                            <img
+                                src="assets/img/helio-gomes-optometrista.jpg"
+                                alt="Hélio Gomes, optometrista, de jaleco ao lado da tabela optométrica usada no exame de vista"
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <div class="optometrist-card-body">
+                            <strong>Hélio Gomes</strong>
+                            <span>Optometrista</span>
+                            <span class="optometrist-card-unit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Loja 1 · Quadra 205</span>
+                            <a href="#agendamento" class="optometrist-card-button" data-optometrist-book data-unit="1">
+                                Agendar meu exame
+                            </a>
+                        </div>
+
+                    </article>
+
+                    <!-- Optometrista 2: Mércia Gomes (foto real) -->
+                    <article class="optometrist-card">
+
+                        <div class="optometrist-card-media">
+                            <img
+                                class="optometrist-foto-mercia"
+                                src="assets/img/mercia-gomes-optometrista.jpg"
+                                alt="Mércia Gomes, optometrista, de jaleco branco sorrindo ao lado da tabela optométrica usada no exame de vista"
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <div class="optometrist-card-body">
+                            <strong>Mércia Gomes</strong>
+                            <span>Optometrista</span>
+                            <span class="optometrist-card-unit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Loja 2 · Quadra 109</span>
+                            <a href="#agendamento" class="optometrist-card-button" data-optometrist-book data-unit="2">
+                                Agendar meu exame
+                            </a>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Divisor decorativo entre seções -->
+        <div class="section-divider" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M2 8.5 3.2 5.6A1.5 1.5 0 0 1 4.6 4.7h14.8a1.5 1.5 0 0 1 1.4.9L22 8.5"/><rect x="2" y="8.5" width="8.6" height="7.5" rx="3.2"/><rect x="13.4" y="8.5" width="8.6" height="7.5" rx="3.2"/><path d="M10.6 11.2c.5-.8 2.3-.8 2.8 0"/></svg></span></div>
 
         <!-- ==========================================
              6. AGENDAMENTO DE EXAME DE VISTA
@@ -573,6 +1056,9 @@
         </section>
 
 
+        <!-- Divisor decorativo entre seções -->
+        <div class="section-divider" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M2 8.5 3.2 5.6A1.5 1.5 0 0 1 4.6 4.7h14.8a1.5 1.5 0 0 1 1.4.9L22 8.5"/><rect x="2" y="8.5" width="8.6" height="7.5" rx="3.2"/><rect x="13.4" y="8.5" width="8.6" height="7.5" rx="3.2"/><path d="M10.6 11.2c.5-.8 2.3-.8 2.8 0"/></svg></span></div>
+
         <!-- ==========================================
              7. LOCALIZAÇÃO DAS DUAS UNIDADES
         =========================================== -->
@@ -601,14 +1087,17 @@
                 <!-- Cartões das unidades -->
                 <div class="stores-grid">
 
-                    <!-- Unidade 1 -->
+                    <!-- Unidade 1: Loja Quadra 205.
+                         Se o endereço ou o WhatsApp mudar, atualizar
+                         aqui (texto, link do mapa e wa.me) e também
+                         em js/unidades.js. -->
                     <article class="store-card">
 
-                        <div class="store-image">
+                        <div class="store-image store-image--prateleiras">
 
                             <img
                                 src="assets/img/loja-1.jpeg"
-                                alt="Óticas Madry - Unidade Quadra 205"
+                                alt="Prateleiras de armações da Óticas Madry - Unidade Quadra 205"
                                 loading="lazy"
                             >
 
@@ -650,7 +1139,10 @@
                     </article>
 
 
-                    <!-- Unidade 2 -->
+                    <!-- Unidade 2: Loja Quadra 109.
+                         Se o endereço ou o WhatsApp mudar, atualizar
+                         aqui (texto, link do mapa e wa.me) e também
+                         em js/unidades.js. -->
                     <article class="store-card">
 
                         <div class="store-image">
@@ -705,6 +1197,9 @@
         </section>
 
 
+        <!-- Divisor decorativo entre seções -->
+        <div class="section-divider" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M2 8.5 3.2 5.6A1.5 1.5 0 0 1 4.6 4.7h14.8a1.5 1.5 0 0 1 1.4.9L22 8.5"/><rect x="2" y="8.5" width="8.6" height="7.5" rx="3.2"/><rect x="13.4" y="8.5" width="8.6" height="7.5" rx="3.2"/><path d="M10.6 11.2c.5-.8 2.3-.8 2.8 0"/></svg></span></div>
+
         <!-- ==========================================
              8. INSTAGRAM
         =========================================== -->
@@ -745,6 +1240,9 @@
          9. RODAPÉ
     =========================================== -->
 
+    <!-- Divisor decorativo entre seções -->
+    <div class="section-divider" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M2 8.5 3.2 5.6A1.5 1.5 0 0 1 4.6 4.7h14.8a1.5 1.5 0 0 1 1.4.9L22 8.5"/><rect x="2" y="8.5" width="8.6" height="7.5" rx="3.2"/><rect x="13.4" y="8.5" width="8.6" height="7.5" rx="3.2"/><path d="M10.6 11.2c.5-.8 2.3-.8 2.8 0"/></svg></span></div>
+
     <footer class="footer">
 
         <div class="container footer-content">
@@ -752,8 +1250,9 @@
             <!-- Identidade da marca -->
             <div class="footer-brand">
 
+                <!-- Versão branca da logo para o fundo escuro -->
                 <img
-                    src="assets/logo/logo-madry.png"
+                    src="assets/logo/logo2.png"
                     alt="Óticas Madry"
                     loading="lazy"
                 >
@@ -807,7 +1306,7 @@
             <p>
                 © <span id="current-year"></span> Óticas Madry.
                 Todos os direitos reservados.</p>
-                <p>Criado por: <a href="https://instagram.com/othiagodomkt" target="_blank" rel="noopener noreferrer">Thiago Barros
+                <p>Criado por: <a href="https://instagram.com/othiagodomkt" target="_blank" rel="noopener noreferrer">Thiago Barros</a>
             </p>
 
             
@@ -815,6 +1314,79 @@
         </div>
 
     </footer>
+
+
+    <!-- ==========================================
+         MINI ÁLBUM DAS CATEGORIAS
+         Abre pelo "Ver mais" de cada card da
+         vitrine. As fotos de cada álbum ficam
+         na lista "albuns", no script abaixo.
+    =========================================== -->
+
+    <div class="album" id="album" role="dialog" aria-modal="true" aria-labelledby="album-title" aria-hidden="true">
+
+        <div class="album-panel">
+
+            <!-- Topo: categoria, contador e fechar -->
+            <div class="album-header">
+
+                <h3 id="album-title">Álbum</h3>
+
+                <span class="album-counter" id="album-counter">1 / 1</span>
+
+                <button type="button" class="album-close" id="album-close" aria-label="Fechar álbum">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+                </button>
+
+            </div>
+
+            <!-- Foto grande com setas -->
+            <div class="album-stage" id="album-stage">
+
+                <img class="album-photo" id="album-photo" src="assets/img/albuns/femininos/feminino-1.jpg" alt="">
+
+                <button type="button" class="album-arrow album-arrow--prev" id="album-prev" aria-label="Foto anterior">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5 7 12l7.5 7.5"/></svg>
+                </button>
+
+                <button type="button" class="album-arrow album-arrow--next" id="album-next" aria-label="Próxima foto">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4.5 17 12l-7.5 7.5"/></svg>
+                </button>
+
+                <!-- Estado vazio: categoria ainda sem fotos -->
+                <div class="album-empty" id="album-empty" hidden>
+
+                    <span class="em-breve-icone">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5 3.2 5.6A1.5 1.5 0 0 1 4.6 4.7h14.8a1.5 1.5 0 0 1 1.4.9L22 8.5"/><rect x="2" y="8.5" width="8.6" height="7.5" rx="3.2"/><rect x="13.4" y="8.5" width="8.6" height="7.5" rx="3.2"/><path d="M10.6 11.2c.5-.8 2.3-.8 2.8 0"/></svg>
+                    </span>
+
+                    <strong>Em breve novas fotos</strong>
+
+                    <p>
+                        Estamos preparando as fotos desta categoria.
+                        Passe em uma de nossas lojas para conhecer as opções de perto.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Miniaturas do álbum (preenchidas via JS) -->
+            <div class="album-thumbs" id="album-thumbs"></div>
+
+            <!-- Aviso de prévia (todas as categorias) -->
+            <p class="album-note">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                <span>
+                    <strong>Prévia de modelos:</strong> a disponibilidade pode variar e alguns
+                    modelos podem não estar na loja no momento. Para ver mais modelos,
+                    <a href="#unidades" id="album-note-link">visite nossas lojas</a>.
+                </span>
+            </p>
+
+        </div>
+
+    </div>
 
 
     <!-- ==========================================
@@ -834,10 +1406,10 @@
          11. ARQUIVOS JAVASCRIPT
     =========================================== -->
 
-    <!-- Dados das unidades -->
+    <!-- Dados das unidades e contatos oficiais -->
     <script src="js/unidades.js"></script>
 
-    <!-- Funcionalidades e interações -->
+    <!-- Funcionalidades e interações do site -->
     <script src="js/main.js"></script>
 
 </body>

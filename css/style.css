@@ -1,7 +1,21 @@
-
 /* ==========================================
    ÓTICAS MADRY
-   Folha de estilos principal
+   Folha de estilos principal (css/style.css)
+
+   COMO EDITAR:
+   - Cores e fontes do site inteiro: seção 1
+     (variáveis). Mudou ali, muda em tudo.
+   - Cada seção da página tem um bloco numerado
+     com o mesmo nome do HTML (hero, vitrine,
+     agendamento, unidades, rodapé...).
+   - Os blocos do final do arquivo (contraste,
+     separação das seções, vitrine em 4 categorias,
+     faixa de marcas, optometristas) são ajustes
+     mais recentes e sobrescrevem os de cima:
+     se algo não mudar, procure a mesma classe
+     mais abaixo.
+   - Responsividade (celular/tablet): seções 5
+     e 14, mais ajustes pontuais nos blocos finais.
 ========================================== */
 
 
@@ -380,11 +394,13 @@ select {
 
 }
 
-/* Imagem principal */
+/* Imagem principal: foto da equipe na fachada em paisagem 4:3,
+   proporção da foto original para não cortar as pessoas
+   das pontas nem o letreiro */
 .hero-image {
 
     width: 100%;
-    height: 480px;
+    aspect-ratio: 4 / 3;
 
     position: relative;
 
@@ -422,9 +438,7 @@ select {
         gap: 35px;
     }
 
-    .hero-image {
-        height: 400px;
-    }
+    /* Foto do hero mantém a proporção 4:3 em qualquer largura */
 
 }
 
@@ -498,9 +512,7 @@ select {
         font-size: 15px;
     }
 
-    .hero-image {
-        height: 340px;
-    }
+    /* Foto do hero abaixo do texto, largura total em 4:3 */
 
     .hero-buttons {
         flex-direction: column;
@@ -535,9 +547,7 @@ select {
         font-size: 39px;
     }
 
-    .hero-image {
-        height: 270px;
-    }
+    /* Foto do hero segue em 4:3, sem corte lateral */
 
 }
 
@@ -556,9 +566,10 @@ select {
 
 }
 
-/* Imagem institucional */
+/* Imagem institucional: foto da equipe em paisagem 4:3,
+   sem cortar pessoas das pontas nem o letreiro */
 .about-image {
-    height: 430px;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
     border-radius: 8px;
 }
@@ -567,6 +578,7 @@ select {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
 }
 
 /* Texto institucional */
@@ -753,7 +765,26 @@ select {
 
 /* ==========================================
    8. DIFERENCIAIS
+   ("Por que escolher a Madry?")
+   Contraste explícito e independente de tema:
+   fundo claro, cards brancos, títulos pretos,
+   textos em cinza escuro e ícones vermelhos.
 ========================================== */
+
+.benefits {
+
+    background-color: #F7F7F7;
+    color: #171717;
+
+}
+
+.benefits .section-subtitle {
+    color: #ED1C24;
+}
+
+.benefits .section-heading h2 {
+    color: #171717;
+}
 
 .benefits-grid {
 
@@ -771,7 +802,10 @@ select {
 
     text-align: center;
 
-    border: 1px solid var(--color-border);
+    background-color: #FFFFFF;
+    color: #171717;
+
+    border: 1px solid #E8E8E8;
 
     border-radius: 8px;
 
@@ -805,13 +839,29 @@ select {
 
     background-color: #FFF0F0;
 
-    color: var(--color-primary);
+    color: #ED1C24;
 
-    font-size: 25px;
+}
+
+/* SVG dos diferenciais: mesmo tamanho e traço, centralizado no círculo */
+.benefit-icon svg {
+
+    width: 30px;
+    height: 30px;
+
+    display: block;
+
+    fill: none;
+    stroke: #ED1C24;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 
 }
 
 .benefit-card h3 {
+
+    color: #171717;
 
     font-size: 18px;
 
@@ -821,7 +871,7 @@ select {
 
 .benefit-card p {
 
-    color: var(--color-gray);
+    color: #444444;
 
     font-size: 14px;
 
@@ -1067,6 +1117,20 @@ select {
     transform: scale(1.04);
 }
 
+/* Loja 1: enquadramento aproximado nas prateleiras de armações,
+   para não repetir o interior amplo da seção "A Madry" */
+.store-image--prateleiras img {
+
+    object-position: 82% 30%;
+    transform: scale(1.5);
+    transform-origin: 82% 30%;
+
+}
+
+.store-card:hover .store-image--prateleiras img {
+    transform: scale(1.57);
+}
+
 /* Conteúdo do cartão */
 .store-content {
 
@@ -1183,15 +1247,18 @@ select {
 
 }
 
-/* Logo do rodapé */
+/* Logo do rodapé: versão branca (logo2.png) sobre o fundo escuro.
+   O arquivo é quadrado com respiro em volta da marca, por isso o
+   recorte com object-fit para exibir só a logo, sem espaço sobrando. */
 .footer-brand img {
 
-    width: 160px;
+    width: 200px;
+    height: 88px;
 
-    margin-bottom: 20px;
+    object-fit: cover;
+    object-position: center;
 
-    /* A logo deve ter fundo transparente para funcionar
-       corretamente sobre o fundo escuro. */
+    margin-bottom: 14px;
 
 }
 
@@ -1335,7 +1402,7 @@ select {
     }
 
     .about-image {
-        height: 320px;
+        height: auto;
     }
 
     /* Vitrine */
@@ -1393,7 +1460,7 @@ select {
     }
 
     .about-image {
-        height: 260px;
+        height: auto;
     }
 
     /* Vitrine em duas colunas */
@@ -1467,4 +1534,1401 @@ select {
         z-index: 999;
     }
 
+}
+/* ==========================================
+   15. AJUSTES FINAIS DE EXIBIÇÃO
+   Menu mobile em coluna, alvos de toque
+   maiores e área segura inferior no celular
+   (para o botão flutuante não ficar atrás
+   da barra do aparelho).
+========================================== */
+:root { color-scheme: light; }
+body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+.floating-contact { bottom: calc(25px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+.text-link { display: inline-flex; align-items: center; min-height: 36px; }
+.footer-links a, .footer-contact a { display: inline-flex; align-items: center; min-height: 32px; }
+@media (max-width: 768px) {
+    .navigation.active .nav-list { flex-direction: column; align-items: stretch; gap: 2px; width: 100%; }
+    .navigation.active .nav-list a { display: flex; align-items: center; min-height: 44px; padding: 10px 4px; font-size: 15px; }
+    .menu-toggle { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+    .floating-contact { bottom: calc(15px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+}
+/* ==========================================
+   16. CONTRASTE EXPLÍCITO (todas as seções)
+   Fundo e cor de texto definidos juntos em
+   cada seção, sem depender de herança/tema:
+   fundo claro = título #171717, texto #444,
+   destaque vermelho #ED1C24;
+   fundo escuro/vermelho = texto branco.
+========================================== */
+
+/* Base da página */
+body { background-color: #FFFFFF; color: #171717; }
+
+/* Cabeçalho */
+.header { background-color: #FFFFFF; color: #171717; }
+.nav-list a { color: #171717; }
+.nav-list a:hover { color: #ED1C24; }
+.header-button { background-color: #ED1C24; color: #FFFFFF; }
+.header-button:hover { background-color: #C9151C; color: #FFFFFF; }
+.menu-toggle span { background-color: #171717; }
+
+/* Botões (fundo e texto sempre juntos) */
+.button-primary { background-color: #ED1C24; color: #FFFFFF; border-color: #ED1C24; }
+.button-primary:hover { background-color: #C9151C; color: #FFFFFF; border-color: #C9151C; }
+.button-secondary { background-color: #FFFFFF; color: #171717; border-color: #CCCCCC; }
+.button-secondary:hover { background-color: #FFFFFF; color: #ED1C24; border-color: #ED1C24; }
+
+/* Títulos e subtítulos das seções claras */
+.section-subtitle { color: #ED1C24; }
+.section-heading h2 { color: #171717; }
+.section-heading p { color: #444444; }
+.text-link { color: #ED1C24; }
+.text-link:hover { color: #C9151C; }
+
+/* Hero */
+.hero { background-color: #F7F7F7; color: #171717; }
+.hero-subtitle { color: #ED1C24; }
+.hero-text h1 { color: #171717; }
+.hero-text h1 span { color: #ED1C24; }
+.hero-text p { color: #444444; }
+
+/* A Madry */
+.about { background-color: #FFFFFF; color: #171717; }
+.about-text h2 { color: #171717; }
+.about-text p { color: #444444; }
+
+/* Coleção (vitrine) */
+.collection { background-color: #F7F7F7; color: #171717; }
+.collection-card { background-color: #FFFFFF; }
+.collection-card-content { color: #FFFFFF; }
+.collection-card-content h3 { color: #FFFFFF; }
+.collection-card-content p { color: #FFFFFF; }
+
+/* Diferenciais: já definidos na seção 8
+   (fundo #F7F7F7, cards brancos, títulos
+   #171717, textos #444, ícones #ED1C24) */
+
+/* Agendamento e formulário */
+.appointment { background-color: #F7F7F7; color: #171717; }
+.appointment-text h2 { color: #171717; }
+.appointment-text > p { color: #444444; }
+.appointment-info span { color: #444444; }
+.appointment-info strong { color: #ED1C24; }
+.appointment-form-container { background-color: #FFFFFF; color: #171717; }
+.appointment-form-container h3 { color: #171717; }
+.form-group label { color: #171717; }
+.form-group input,
+.form-group select {
+    background-color: #FFFFFF;
+    color: #171717;
+    border-color: #CCCCCC;
+}
+.form-group input::placeholder { color: #666666; opacity: 1; }
+.form-disclaimer { color: #555555; }
+
+/* Unidades */
+.stores { background-color: #FFFFFF; color: #171717; }
+.store-card { background-color: #FFFFFF; color: #171717; }
+.store-label { color: #ED1C24; }
+.store-content h3 { color: #171717; }
+.store-content p { color: #444444; }
+
+/* Instagram (fundo escuro = texto claro) */
+.instagram { background-color: #171717; color: #FFFFFF; }
+.instagram-content .section-subtitle { color: #FF7A7F; }
+.instagram-content h2 { color: #FFFFFF; }
+.instagram-content p { color: #E5E5E5; }
+
+/* Rodapé (fundo escuro = texto claro) */
+.footer { background-color: #111111; color: #FFFFFF; }
+.footer-brand p { color: #CCCCCC; }
+.footer-content h3 { color: #FFFFFF; }
+.footer-links a,
+.footer-contact a,
+.footer-contact p { color: #CCCCCC; }
+.footer-links a:hover,
+.footer-contact a:hover { color: #FFFFFF; }
+.footer-bottom { background-color: #111111; }
+.footer-bottom p { color: #BBBBBB; }
+.footer-bottom a { color: #FFFFFF; }
+
+/* Botão flutuante */
+.floating-contact { background-color: #ED1C24; color: #FFFFFF; }
+.floating-contact:hover { background-color: #C9151C; color: #FFFFFF; }
+
+/* Menu mobile aberto */
+@media (max-width: 768px) {
+    .navigation.active { background-color: #FFFFFF; color: #171717; }
+    .navigation.active .nav-list a { color: #171717; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+}
+
+
+/* ==========================================
+   17. SEPARAÇÃO DAS SEÇÕES (premium leve)
+   Fundos alternados, divisores com óculos,
+   subtítulos em pill, detalhe nos títulos,
+   entrada suave ao rolar e hover refinado.
+   Contraste explícito mantido em cada bloco.
+========================================== */
+
+/* --- Fundos alternados bem definidos --- */
+.hero {
+    background: linear-gradient(135deg, #FFF5F5 0%, #FFFFFF 58%, #FFF0F0 100%);
+    color: #171717;
+}
+.about { background-color: #FFFFFF; color: #171717; }
+.collection {
+    background-color: #FFF5F5;
+    background-image: radial-gradient(rgba(237, 28, 36, 0.07) 1.2px, transparent 1.3px);
+    background-size: 22px 22px;
+    color: #171717;
+}
+.benefits { background-color: #FFFFFF; color: #171717; }
+.benefit-card { background-color: #FFF9F9; color: #171717; }
+.appointment {
+    background: linear-gradient(180deg, #F7F7F7 0%, #FFF5F5 100%);
+    color: #171717;
+}
+.stores { background-color: #FFFFFF; color: #171717; }
+.instagram {
+    background: linear-gradient(135deg, #8F0E13 0%, #C9151C 48%, #ED1C24 100%);
+    color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+}
+.instagram-content { position: relative; z-index: 1; }
+.instagram::before,
+.instagram::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.instagram::before {
+    width: 340px; height: 340px;
+    top: -170px; right: -110px;
+    border: 52px solid rgba(255, 255, 255, 0.07);
+}
+.instagram::after {
+    width: 190px; height: 190px;
+    bottom: -110px; left: -60px;
+    border: 30px solid rgba(255, 255, 255, 0.06);
+}
+
+/* --- Detalhe decorativo do hero: anéis suaves + moldura deslocada --- */
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.hero::before {
+    width: 420px; height: 420px;
+    top: -190px; right: -140px;
+    border: 54px solid rgba(237, 28, 36, 0.055);
+}
+.hero::after {
+    width: 190px; height: 190px;
+    bottom: -100px; left: -70px;
+    border: 28px solid rgba(237, 28, 36, 0.06);
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-image { isolation: isolate; }
+.hero-image::before {
+    content: "";
+    position: absolute;
+    inset: 20px -20px -20px 20px;
+    border: 2px solid rgba(237, 28, 36, 0.35);
+    border-radius: 14px;
+    z-index: 0;
+}
+.hero-image img {
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 24px 50px rgba(201, 21, 28, 0.16);
+}
+
+/* --- Divisor entre seções: linha degradê + óculos no centro --- */
+.section-divider {
+    position: relative;
+    z-index: 6;
+    height: 0;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+}
+.section-divider::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(760px, 86%);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(237, 28, 36, 0.45), transparent);
+}
+.section-divider span {
+    position: absolute;
+    top: 0;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #FFFFFF;
+    border: 1px solid #FFD6D8;
+    border-radius: 50%;
+    box-shadow: 0 8px 22px rgba(201, 21, 28, 0.16);
+    color: #ED1C24;
+}
+.section-divider svg {
+    width: 25px;
+    height: 25px;
+    display: block;
+    fill: none;
+    stroke: #ED1C24;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* --- Subtítulos em pill vermelha clara --- */
+.hero-subtitle,
+.section-subtitle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    background-color: #FFF0F0;
+    border: 1px solid #FFD9DB;
+    border-radius: 999px;
+    color: #C9151C;
+}
+.benefits .section-subtitle { color: #C9151C; }
+.hero-subtitle::before,
+.section-subtitle::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 50%;
+    background-color: #ED1C24;
+}
+.instagram-content .section-subtitle {
+    background-color: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #FFFFFF;
+}
+.instagram-content .section-subtitle::before { background-color: #FFFFFF; }
+
+/* --- Detalhe nos títulos: barra degradê vermelha --- */
+.hero-text h1::after,
+.about-text h2::after,
+.section-heading h2::after,
+.appointment-text h2::after,
+.instagram-content h2::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 4px;
+    margin-top: 18px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ED1C24, #FF8A8E);
+}
+.section-heading h2::after,
+.instagram-content h2::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+.instagram-content h2::after {
+    background: linear-gradient(90deg, #FFFFFF, rgba(255, 255, 255, 0.35));
+}
+
+/* --- Entrada suave ao rolar (classe aplicada via JS) --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* Blocos com links/formulário: só deslizam, nunca somem */
+.reveal--slide {
+    opacity: 1;
+}
+
+/* --- Hover refinado nos cards --- */
+.collection-card,
+.benefit-card,
+.store-card {
+    transition: opacity 0.7s ease, transform 0.4s ease,
+                box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.collection-card:hover,
+.benefit-card:hover,
+.store-card:hover {
+    transform: translateY(-6px);
+    border-color: #FFC9CC;
+    box-shadow: 0 20px 42px rgba(201, 21, 28, 0.15);
+}
+.benefit-icon {
+    transition: transform 0.35s ease, background-color 0.35s ease;
+}
+.benefit-card:hover .benefit-icon {
+    transform: scale(1.08) rotate(-3deg);
+    background-color: #FFE3E4;
+}
+.store-card:hover .store-image img { transform: scale(1.06); }
+/* Loja 1 mantém o enquadramento aproximado (transform completo) */
+.store-card:hover .store-image--prateleiras img { transform: scale(1.57); }
+.appointment-form-container {
+    box-shadow: 0 18px 45px rgba(201, 21, 28, 0.10);
+}
+.button-primary:hover {
+    box-shadow: 0 12px 26px rgba(201, 21, 28, 0.28);
+}
+/* CTA do Instagram: branco sobre o degradê vermelho, sem se fundir ao fundo */
+.instagram .button-primary {
+    background-color: #FFFFFF;
+    color: #C9151C;
+    border-color: #FFFFFF;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+}
+.instagram .button-primary:hover {
+    background-color: #FFF0F0;
+    color: #8F0E13;
+    border-color: #FFF0F0;
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.26);
+}
+
+/* --- Ajustes no celular --- */
+@media (max-width: 768px) {
+    .hero-image::before { inset: 14px -12px -14px 14px; }
+    .section-divider span { width: 40px; height: 40px; }
+    .section-divider svg { width: 22px; height: 22px; }
+    .hero-subtitle,
+    .section-subtitle {
+        padding: 6px 12px;
+        font-size: 11px;
+        letter-spacing: 1.4px;
+    }
+}
+
+/* --- Movimento reduzido: tudo visível, sem animação --- */
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .collection-card:hover,
+    .benefit-card:hover,
+    .store-card:hover,
+    .benefit-card:hover .benefit-icon {
+        transform: none;
+    }
+}
+
+
+/* ==========================================
+   18. EXAME DE VISTA COM O OPTOMETRISTA
+   Seção antes do agendamento, no mesmo
+   sistema premium: fundo rosa claro com
+   anéis suaves, foto com moldura deslocada,
+   pill, barra degradê e contraste explícito.
+========================================== */
+
+.optometrist {
+    background: linear-gradient(135deg, #FFF5F5 0%, #FFFFFF 58%, #FFF0F0 100%);
+    color: #171717;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Anéis decorativos suaves, como no hero */
+.optometrist::before,
+.optometrist::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.optometrist::before {
+    width: 380px; height: 380px;
+    top: -180px; left: -150px;
+    border: 50px solid rgba(237, 28, 36, 0.055);
+}
+.optometrist::after {
+    width: 180px; height: 180px;
+    bottom: -95px; right: -65px;
+    border: 28px solid rgba(237, 28, 36, 0.06);
+}
+
+.optometrist-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 75px;
+}
+
+/* Foto em destaque com moldura deslocada vermelha */
+.optometrist-photo {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+}
+.optometrist-photo::before {
+    content: "";
+    position: absolute;
+    inset: 20px -20px -20px 20px;
+    border: 2px solid rgba(237, 28, 36, 0.35);
+    border-radius: 14px;
+    z-index: 0;
+}
+.optometrist-photo img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    /* Mantém rosto, mão, jaleco e tabela no enquadramento */
+    object-position: center 12%;
+    border-radius: 8px;
+    box-shadow: 0 24px 50px rgba(201, 21, 28, 0.16);
+}
+
+/* Nome e cargo sobre a foto, em cartão branco legível */
+.optometrist-caption {
+    position: absolute;
+    z-index: 2;
+    left: 18px;
+    bottom: 18px;
+    padding: 12px 18px;
+    background-color: #FFFFFF;
+    color: #171717;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+.optometrist-caption strong {
+    display: block;
+    font-size: 17px;
+    line-height: 1.3;
+}
+.optometrist-caption span {
+    display: block;
+    color: #C9151C;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+/* Texto da seção */
+.optometrist-text {
+    max-width: 560px;
+}
+.optometrist-text h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4vw, 46px);
+    line-height: 1.2;
+    color: #171717;
+    margin-bottom: 22px;
+}
+.optometrist-text h2::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 4px;
+    margin-top: 18px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ED1C24, #FF8A8E);
+}
+.optometrist-text > p {
+    color: #444444;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+}
+
+/* Itens do exame, com ícone combinando com cada um */
+.optometrist-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-bottom: 36px;
+}
+.optometrist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+.optometrist-icon {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #FFF0F0;
+    color: #ED1C24;
+}
+.optometrist-icon svg {
+    width: 25px;
+    height: 25px;
+    display: block;
+    fill: none;
+    stroke: #ED1C24;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.optometrist-item h3 {
+    color: #171717;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+.optometrist-item p {
+    color: #444444;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+/* Celular: foto em cima, texto embaixo, sem estourar a tela */
+@media (max-width: 768px) {
+    .optometrist-content {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+    .optometrist-photo {
+        max-width: 400px;
+    }
+    .optometrist-photo::before {
+        inset: 14px -12px -14px 14px;
+    }
+    .optometrist-text {
+        max-width: 100%;
+    }
+    .optometrist-text .button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .optometrist-caption {
+        left: 12px;
+        bottom: 12px;
+        padding: 10px 14px;
+    }
+    .optometrist-caption strong {
+        font-size: 15px;
+    }
+}
+
+
+/* ==========================================
+   19. VITRINE EM 4 CATEGORIAS + MINI ÁLBUM
+   Femininos, Masculinos, Infantil e Óculos
+   de sol: cards menores (4 colunas no desktop,
+   2 no celular), foto contida em 4:5, botão
+   "Ver mais" abrindo o álbum da categoria.
+   Contraste explícito mantido.
+========================================== */
+
+/* Grade das categorias */
+.collection-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* Card: foto em cima, texto e botão embaixo */
+.collection-card {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: #FFFFFF;
+    color: #171717;
+    border: 1px solid #FFE0E2;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(201, 21, 28, 0.07);
+    cursor: default;
+}
+
+/* Área da foto (também abre o álbum ao clicar) */
+.collection-media {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    padding: 0;
+    overflow: hidden;
+    background-color: #FFF5F5;
+    border: none;
+    cursor: pointer;
+}
+.collection-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s ease;
+}
+.collection-card:hover .collection-media img {
+    transform: scale(1.05);
+}
+/* Enquadramento de cada capa real */
+/* Capa feminina (feminino-4): rosto e óculos na parte
+   superior da foto, enquadramento sem cortar nenhum dos dois */
+.collection-media--femininos img { object-position: center 26%; }
+/* Capa masculina (masculino-5): cartaz com o modelo de
+   armação de grau; rosto na parte superior, sem corte */
+.collection-media--masculinos img { object-position: center 18%; }
+/* Capa infantil (infantil-2): menino de frente sorrindo,
+   rosto e armação transparente sem corte */
+.collection-media--infantil img { object-position: center 28%; }
+/* Capa do sol (sol-7): moça de camiseta vermelha sorrindo;
+   foto 4:5 igual ao card, rosto e óculos na metade superior */
+.collection-media--sol img { object-position: center 30%; }
+
+/* Texto do card (fundo branco, texto escuro legível) */
+.collection-card-content {
+    position: static;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 20px 20px 22px;
+    background: #FFFFFF;
+    color: #171717;
+}
+.collection-card-content h3 {
+    color: #171717;
+    font-size: 24px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+.collection-card-content p {
+    flex: 1;
+    color: #444444;
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-bottom: 18px;
+}
+
+/* Botão "Ver mais": texto bem no centro da pill */
+.collection-button {
+    align-self: stretch;
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    background-color: #FFF0F0;
+    color: #C9151C;
+    border: 1px solid #FFC9CC;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease,
+                border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.collection-button svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s ease;
+}
+.collection-button:hover,
+.collection-button:focus-visible {
+    background-color: #ED1C24;
+    color: #FFFFFF;
+    border-color: #ED1C24;
+    box-shadow: 0 10px 22px rgba(201, 21, 28, 0.26);
+}
+.collection-button:hover svg { transform: translateX(3px); }
+.collection-media:focus-visible,
+.collection-button:focus-visible {
+    outline: 3px solid rgba(237, 28, 36, 0.45);
+    outline-offset: 2px;
+}
+
+/* ---------- Mini álbum (modal) ---------- */
+.album {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    padding-bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background-color: rgba(23, 10, 10, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.album.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+.album-panel {
+    width: min(880px, 100%);
+    max-height: 100%;
+    overflow-y: auto;
+    background-color: #FFFFFF;
+    color: #171717;
+    border-radius: 20px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+    transform: translateY(18px) scale(0.985);
+    transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.album.is-open .album-panel { transform: translateY(0) scale(1); }
+
+/* Topo do álbum: categoria, contador e fechar */
+.album-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px 14px;
+}
+.album-header h3 {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    line-height: 1.2;
+    color: #171717;
+}
+.album-counter {
+    padding: 5px 12px;
+    background-color: #FFF0F0;
+    border: 1px solid #FFD6D8;
+    border-radius: 999px;
+    color: #C9151C;
+    font-size: 12.5px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.album-close {
+    margin-left: auto;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #FFF0F0;
+    color: #C9151C;
+    border: 1px solid #FFD6D8;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+.album-close:hover { background-color: #ED1C24; color: #FFFFFF; }
+.album-close svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+}
+
+/* Foto grande + setas */
+.album-stage {
+    position: relative;
+    margin: 0 20px;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #FFF5F5;
+    background-image: radial-gradient(rgba(237, 28, 36, 0.06) 1.2px, transparent 1.3px);
+    background-size: 22px 22px;
+}
+.album-photo {
+    width: 100%;
+    height: min(58vh, 560px);
+    object-fit: contain;
+    transition: opacity 0.25s ease;
+}
+.album-photo.is-switching { opacity: 0.25; }
+.album-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.94);
+    color: #C9151C;
+    border: 1px solid #FFD6D8;
+    border-radius: 50%;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+.album-arrow:hover { background-color: #ED1C24; color: #FFFFFF; }
+.album-arrow--prev { left: 14px; }
+.album-arrow--next { right: 14px; }
+.album-arrow svg {
+    width: 21px;
+    height: 21px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Miniaturas clicáveis (quebram de linha, sem rolagem lateral) */
+.album-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 20px 22px;
+}
+.album-thumb {
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    overflow: hidden;
+    background-color: #FFF5F5;
+    border: 2px solid #FFE0E2;
+    border-radius: 10px;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.album-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.album-thumb:hover { opacity: 1; transform: translateY(-2px); }
+.album-thumb.is-active {
+    opacity: 1;
+    border-color: #ED1C24;
+    box-shadow: 0 8px 18px rgba(201, 21, 28, 0.22);
+}
+
+/* Álbum ainda sem fotos (estado vazio) */
+.album-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 320px;
+    padding: 40px 24px;
+    text-align: center;
+}
+.album-empty .em-breve-icone {
+    width: 104px;
+    height: 104px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #FFFFFF;
+    border: 1px solid #FFD6D8;
+    border-radius: 50%;
+    box-shadow: 0 14px 30px rgba(201, 21, 28, 0.14);
+}
+.album-empty svg {
+    width: 58px;
+    height: 58px;
+    display: block;
+    fill: none;
+    stroke: #ED1C24;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.album-empty strong {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    color: #171717;
+}
+.album-empty p {
+    max-width: 380px;
+    color: #444444;
+    font-size: 14px;
+    line-height: 1.7;
+}
+.album [hidden] { display: none !important; }
+
+/* Aviso de prévia dos modelos (abaixo da vitrine e
+   no rodapé do mini álbum): fundo claro, texto
+   escuro e link vermelho sublinhado, sempre legível */
+.collection-note {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    max-width: 760px;
+    margin: 34px auto 0;
+    padding: 16px 20px;
+    background-color: #FFFFFF;
+    color: #444444;
+    border: 1px solid #FFD6D8;
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgba(201, 21, 28, 0.06);
+    font-size: 13.5px;
+    line-height: 1.7;
+    text-align: center;
+}
+.collection-note strong { color: #171717; }
+.collection-note a,
+.album-note a {
+    color: #C9151C;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    white-space: nowrap;
+}
+.collection-note a:hover,
+.album-note a:hover { color: #8F0E13; }
+.collection-note svg,
+.album-note svg {
+    flex: none;
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    display: block;
+    fill: none;
+    stroke: #ED1C24;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.album-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 20px 20px;
+    padding: 14px 16px;
+    background-color: #FFF5F5;
+    color: #444444;
+    border: 1px solid #FFD6D8;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.65;
+    text-align: left;
+}
+.album-note strong { color: #171717; }
+/* Miniaturas mais enxutas quando o aviso vem logo abaixo */
+.album-thumbs { padding-bottom: 14px; }
+/* Álbum sem fotos: respiro entre o palco e o aviso */
+.album-thumbs[hidden] + .album-note { margin-top: 16px; }
+
+/* Trava a rolagem da página com o álbum aberto */
+body.album-open { overflow: hidden; }
+
+/* Tablet e celular: 2 colunas */
+@media (max-width: 900px) {
+    .collection-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+}
+@media (max-width: 768px) {
+    .collection-card-content { padding: 16px 16px 18px; }
+    .collection-card-content h3 { font-size: 21px; }
+    .collection-card-content p { font-size: 12.5px; margin-bottom: 14px; }
+    .album { padding: 12px; padding-bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+    .album-panel { border-radius: 16px; }
+    .album-header { padding: 14px 16px 10px; }
+    .album-header h3 { font-size: 22px; }
+    .album-stage { margin: 0 12px; }
+    /* Altura menor no celular: com 11 miniaturas, o aviso
+       de prévia do rodapé precisa caber sem rolar o painel */
+    .album-photo { height: min(45vh, 480px); }
+    .album-arrow { width: 42px; height: 42px; }
+    .album-arrow--prev { left: 8px; }
+    .album-arrow--next { right: 8px; }
+    .album-thumbs { padding: 14px 12px 12px; }
+    .album-note { margin: 0 12px 16px; padding: 12px 14px; font-size: 12.5px; }
+    .collection-note { margin-top: 26px; padding: 14px 16px; font-size: 13px; }
+    .album-thumb { width: 54px; height: 54px; }
+    .album-empty { min-height: 260px; }
+}
+@media (max-width: 380px) {
+    .collection-grid { gap: 12px; }
+    .collection-card-content { padding: 14px 12px 14px; }
+    .collection-card-content h3 { font-size: 19px; }
+    .collection-button { min-height: 42px; padding: 9px 10px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .collection-card:hover .collection-media img,
+    .album-thumb:hover { transform: none; }
+    .album-panel { transform: none; }
+}
+
+
+/* ==========================================
+   20. FAIXA DE MARCAS (MARQUEE)
+   Banda preta fina entre "Encontre seu estilo" e
+   "Por que escolher a Madry?": G'beyou e Gullfoss,
+   as duas em dourado (a Gullfoss é a logo original,
+   só sem fundo e colorida de dourado), alternando
+   em loop infinito calmo, da direita p/ esquerda.
+========================================== */
+
+.brands-band {
+    position: relative;
+    overflow: hidden;
+    padding: 14px 0;
+    background-color: #111111;
+    color: #FFFFFF;
+}
+/* Linhas finas douradas nas bordas da banda */
+.brands-band::before,
+.brands-band::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.55), transparent);
+    pointer-events: none;
+}
+.brands-band::before { top: 0; }
+.brands-band::after { bottom: 0; }
+
+/* Janela da faixa: esmaece as logos nas laterais */
+.brands-viewport {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+
+/* Trilha: metades idênticas; andar -50% fecha o loop sem salto.
+   Duração ajustada às logos menores: movimento calmo, sem arrastar */
+.brands-track {
+    display: flex;
+    width: max-content;
+    animation: brands-scroll 64s linear infinite;
+    will-change: transform;
+}
+@keyframes brands-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+/* Pausa ao passar o mouse, para ler as marcas */
+.brands-band:hover .brands-track { animation-play-state: paused; }
+
+.brands-group {
+    display: flex;
+    align-items: center;
+    flex: none;
+}
+.brands-item {
+    display: flex;
+    align-items: center;
+    flex: none;
+}
+.brands-logo {
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+}
+.brands-logo img {
+    width: auto;
+    object-fit: contain;
+}
+/* Alturas equilibradas: a G'beyou inclui o "EYEWEAR" embaixo,
+   por isso é mais alta que a Gullfoss para o mesmo peso visual */
+.brands-logo--gbeyou img { height: 38px; }
+.brands-logo--gullfoss img { height: 24px; }
+
+/* Separador discreto entre as marcas: losango dourado/vermelho */
+.brands-separator {
+    flex: none;
+    width: 5px;
+    height: 5px;
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, #ED1C24, #C9A227);
+    opacity: 0.9;
+}
+
+/* Celular: banda ainda mais fina, logos menores mas legíveis */
+@media (max-width: 768px) {
+    .brands-band { padding: 12px 0; }
+    .brands-track { animation-duration: 52s; }
+    .brands-logo { padding: 0 22px; }
+    .brands-logo--gbeyou img { height: 30px; }
+    .brands-logo--gullfoss img { height: 20px; }
+}
+
+/* Movimento reduzido: faixa parada, só o par principal, centralizado */
+@media (prefers-reduced-motion: reduce) {
+    .brands-track {
+        width: 100%;
+        justify-content: center;
+        animation: none;
+        transform: none;
+    }
+    .brands-group[aria-hidden="true"],
+    .brands-item:nth-child(n+3) { display: none; }
+    .brands-viewport {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+
+/* ==========================================
+   21. EXAME: DOIS OPTOMETRISTAS LADO A LADO
+   Layout compacto: texto + 3 itens à
+   esquerda e os cards do Hélio Gomes e da
+   Mércia Gomes lado a lado à direita, no
+   mesmo tamanho: Hélio na Loja 1 (Quadra
+   205) e Mércia na Loja 2 (Quadra 109).
+   Contraste explícito mantido.
+========================================== */
+
+.optometrist {
+    padding: 76px 0;
+}
+
+.optometrist-content {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 56px;
+}
+
+/* Texto um pouco mais enxuto para acompanhar os cards */
+.optometrist-text > p {
+    margin-bottom: 26px;
+}
+.optometrist-list {
+    gap: 18px;
+    margin-bottom: 0;
+}
+.optometrist-icon {
+    width: 46px;
+    height: 46px;
+}
+.optometrist-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Grade dos dois cards */
+.optometrist-duo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* Card de cada optometrista */
+.optometrist-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: #FFFFFF;
+    color: #171717;
+    border: 1px solid #FFD6D8;
+    border-radius: 16px;
+    box-shadow: 0 14px 34px rgba(201, 21, 28, 0.10);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.optometrist-card:hover {
+    transform: translateY(-5px);
+    border-color: #FFC9CC;
+    box-shadow: 0 20px 42px rgba(201, 21, 28, 0.15);
+}
+
+/* Foto contida em 4:5, rosto e tabela no enquadramento */
+.optometrist-card-media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background-color: #FFF5F5;
+}
+.optometrist-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 10%;
+    transition: transform 0.55s ease;
+}
+.optometrist-card:hover .optometrist-card-media img {
+    transform: scale(1.04);
+}
+
+/* Foto da Mércia: rosto centrado, sem corte
+   no desktop (4:5) nem no card do celular */
+.optometrist-card-media img.optometrist-foto-mercia {
+    object-position: 50% 18%;
+}
+
+/* Nome, cargo e botão (texto bem no centro) */
+.optometrist-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 18px 22px;
+    background-color: #FFFFFF;
+    color: #171717;
+    text-align: center;
+}
+.optometrist-card-body strong {
+    font-family: var(--font-heading);
+    font-size: 23px;
+    line-height: 1.2;
+    color: #171717;
+}
+.optometrist-card-body span {
+    margin: 6px 0 12px;
+    color: #C9151C;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+/* Unidade de cada optometrista, em pill centrada */
+.optometrist-card-body .optometrist-card-unit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0 0 18px;
+    padding: 6px 13px;
+    background-color: #FFF0F0;
+    border: 1px solid #FFD6D8;
+    border-radius: 999px;
+    color: #171717;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+}
+.optometrist-card-unit svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    display: block;
+    fill: none;
+    stroke: #ED1C24;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.optometrist-card-button {
+    margin-top: auto;
+    align-self: stretch;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    background-color: #ED1C24;
+    color: #FFFFFF;
+    border: 1px solid #ED1C24;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.optometrist-card-button:hover,
+.optometrist-card-button:focus-visible {
+    background-color: #C9151C;
+    color: #FFFFFF;
+    border-color: #C9151C;
+    box-shadow: 0 10px 22px rgba(201, 21, 28, 0.26);
+}
+.optometrist-card-button:focus-visible {
+    outline: 3px solid rgba(237, 28, 36, 0.45);
+    outline-offset: 2px;
+}
+
+/* Tablet: texto em cima, cards lado a lado embaixo */
+@media (max-width: 1024px) {
+    .optometrist-content {
+        grid-template-columns: 1fr;
+        gap: 44px;
+    }
+    .optometrist-text {
+        max-width: 640px;
+    }
+    .optometrist-duo {
+        max-width: 640px;
+        width: 100%;
+        margin: 0 auto;
+    }
+}
+
+/* Celular: cards empilhados e compactos,
+   foto à esquerda e nome/botão à direita,
+   sem rolagem lateral e sem ocupar a tela toda */
+@media (max-width: 640px) {
+    .optometrist {
+        padding: 64px 0;
+    }
+    .optometrist-duo {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        max-width: 520px;
+    }
+    .optometrist-card {
+        flex-direction: row;
+        align-items: stretch;
+    }
+    .optometrist-card-media {
+        flex: 0 0 38%;
+        aspect-ratio: auto;
+        min-height: 196px;
+    }
+    .optometrist-card-body {
+        justify-content: center;
+        padding: 18px 16px;
+    }
+    .optometrist-card-body strong {
+        font-size: 20px;
+    }
+    .optometrist-card-body span {
+        margin-bottom: 14px;
+    }
+    .optometrist-card-button {
+        margin-top: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .optometrist-card:hover,
+    .optometrist-card:hover .optometrist-card-media img {
+        transform: none;
+    }
 }
