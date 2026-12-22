@@ -35,9 +35,13 @@
     --color-light: #F7F7F7;
     --color-border: #EEEEEE;
 
-    /* Tipografia */
+    /* Tipografia: DM Sans nos textos corridos e Caprasimo
+       (encorpada e arredondada, no estilo Cooper da fonte
+       da logo da Madry — a mesma da página de links) só
+       nos textos maiores: título do hero, títulos das
+       seções e títulos dos cards */
     --font-primary: 'DM Sans', sans-serif;
-    --font-heading: 'Playfair Display', serif;
+    --font-heading: 'Caprasimo', Georgia, serif;
 
     /* Medidas */
     --container-width: 1200px;
@@ -181,18 +185,23 @@ select {
 
 }
 
-/* Botão do cabeçalho */
+/* Botão do cabeçalho: arredondado (pill), texto no centro */
 .header-button {
 
-    padding: 12px 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 26px;
 
     background-color: var(--color-primary);
     color: var(--color-white);
 
     font-size: 14px;
     font-weight: 700;
+    text-align: center;
 
-    border-radius: 5px;
+    border-radius: 999px;
 
     transition: var(--transition);
 
@@ -214,6 +223,7 @@ select {
 
     background: none;
     border: none;
+    border-radius: 999px;
 
     cursor: pointer;
 
@@ -282,11 +292,11 @@ select {
 
     font-family: var(--font-heading);
 
-    font-size: clamp(42px, 5vw, 68px);
+    font-size: clamp(38px, 4.6vw, 60px);
 
-    font-weight: 700;
+    font-weight: 400;
 
-    line-height: 1.12;
+    line-height: 1.16;
 
     margin-bottom: 25px;
 
@@ -329,22 +339,24 @@ select {
 
 }
 
-/* Estilo padrão dos botões */
+/* Estilo padrão dos botões: todos arredondados (pill),
+   com o texto bem no centro */
 .button {
 
     min-height: 52px;
 
-    padding: 14px 25px;
+    padding: 14px 30px;
 
     display: inline-flex;
 
     align-items: center;
     justify-content: center;
 
-    border-radius: 5px;
+    border-radius: 999px;
 
     font-size: 14px;
     font-weight: 700;
+    text-align: center;
 
     cursor: pointer;
 
@@ -607,9 +619,11 @@ select {
 
     font-family: var(--font-heading);
 
-    font-size: clamp(32px, 4vw, 46px);
+    font-size: clamp(28px, 3.6vw, 42px);
 
-    line-height: 1.2;
+    font-weight: 400;
+
+    line-height: 1.24;
 
     margin-bottom: 22px;
 
@@ -748,7 +762,9 @@ select {
 
     font-family: var(--font-heading);
 
-    font-size: 27px;
+    font-weight: 400;
+
+    font-size: 26px;
 
     margin-bottom: 5px;
 
@@ -963,7 +979,9 @@ select {
 
     font-family: var(--font-heading);
 
-    font-size: 25px;
+    font-weight: 400;
+
+    font-size: 24px;
 
     margin-bottom: 25px;
 
@@ -1209,7 +1227,9 @@ select {
 
     font-family: var(--font-heading);
 
-    font-size: 27px;
+    font-weight: 400;
+
+    font-size: 26px;
 
 }
 
@@ -1399,9 +1419,10 @@ select {
 
     z-index: 900;
 
-    padding: 15px 22px;
+    padding: 15px 24px;
 
-    border-radius: 50px;
+    border-radius: 999px;
+    text-align: center;
 
     background-color: var(--color-primary);
 
@@ -2097,8 +2118,9 @@ body { background-color: #FFFFFF; color: #171717; }
 }
 .optometrist-text h2 {
     font-family: var(--font-heading);
-    font-size: clamp(32px, 4vw, 46px);
-    line-height: 1.2;
+    font-size: clamp(28px, 3.6vw, 42px);
+    font-weight: 400;
+    line-height: 1.24;
     color: #171717;
     margin-bottom: 22px;
 }
@@ -2373,7 +2395,8 @@ body { background-color: #FFFFFF; color: #171717; }
 }
 .album-header h3 {
     font-family: var(--font-heading);
-    font-size: 26px;
+    font-weight: 400;
+    font-size: 25px;
     line-height: 1.2;
     color: #171717;
 }
@@ -2651,9 +2674,9 @@ body.album-open { overflow: hidden; }
    20. FAIXA DE MARCAS (MARQUEE)
    Banda preta fina entre "Encontre seu estilo" e
    "Por que escolher a Madry?": G'beyou e Gullfoss,
-   as duas em dourado (a Gullfoss é a logo original,
-   só sem fundo e colorida de dourado), alternando
-   em loop infinito calmo, da direita p/ esquerda.
+   as duas em BRANCO (a Gullfoss é a logo original,
+   só sem o fundo preto), alternando em loop
+   infinito calmo, da direita p/ esquerda.
 ========================================== */
 
 .brands-band {
@@ -2663,7 +2686,7 @@ body.album-open { overflow: hidden; }
     background-color: #111111;
     color: #FFFFFF;
 }
-/* Linhas finas douradas nas bordas da banda */
+/* Linhas finas vermelhas nas bordas da banda */
 .brands-band::before,
 .brands-band::after {
     content: "";
@@ -2671,7 +2694,7 @@ body.album-open { overflow: hidden; }
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.55), transparent);
+    background: linear-gradient(90deg, transparent, rgba(237, 28, 36, 0.6), transparent);
     pointer-events: none;
 }
 .brands-band::before { top: 0; }
@@ -2723,13 +2746,13 @@ body.album-open { overflow: hidden; }
 .brands-logo--gbeyou img { height: 38px; }
 .brands-logo--gullfoss img { height: 24px; }
 
-/* Separador discreto entre as marcas: losango dourado/vermelho */
+/* Separador discreto entre as marcas: losango vermelho */
 .brands-separator {
     flex: none;
     width: 5px;
     height: 5px;
     transform: rotate(45deg);
-    background: linear-gradient(135deg, #ED1C24, #C9A227);
+    background: linear-gradient(135deg, #ED1C24, #FF8A8E);
     opacity: 0.9;
 }
 
@@ -2858,7 +2881,8 @@ body.album-open { overflow: hidden; }
 }
 .optometrist-card-body strong {
     font-family: var(--font-heading);
-    font-size: 23px;
+    font-weight: 400;
+    font-size: 22px;
     line-height: 1.2;
     color: #171717;
 }

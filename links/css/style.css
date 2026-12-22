@@ -1,6 +1,7 @@
 /* ==========================================================
    ESTILOS — PÁGINA DE LINKS ÓTICAS MADRY
-   Identidade: vermelho #ED1C24, DM Sans / Playfair Display.
+   Identidade: vermelho #ED1C24; Caprasimo nos textos grandes
+   (parecida com a fonte da logo) e DM Sans no restante.
    ========================================================== */
 
 /* ---------- Variáveis de cor (modo claro) ---------- */
@@ -49,7 +50,7 @@ body {
   body {
     background:
       linear-gradient(rgba(29, 5, 8, .72), rgba(29, 5, 8, .82)),
-      url("../assets/capa-fachada.jpg") center / cover no-repeat fixed;
+      url("assets/capa-fachada.jpg") center / cover no-repeat fixed;
     padding: 36px 16px 48px;
   }
 }
@@ -120,16 +121,17 @@ body {
 /* ---------- Nome, frase e cidade ---------- */
 .cabecalho { text-align: center; padding: 14px 24px 4px; }
 .cabecalho h1 {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 2.05rem;
-  font-weight: 700;
+  font-family: "Caprasimo", Georgia, serif;
+  font-size: 2.3rem;
+  font-weight: 400;
+  letter-spacing: .01em;
   line-height: 1.12;
   color: var(--texto);
 }
 .frase {
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
-  font-size: 1.13rem;
+  font-family: "Caprasimo", Georgia, serif;
+  font-size: 1.18rem;
+  letter-spacing: .01em;
   color: var(--vermelho);
   margin-top: 5px;
 }
@@ -164,16 +166,17 @@ body {
 }
 .grupo-rotulo:first-child { margin-top: 0; }
 
-/* Botão padrão: ícone à esquerda, texto centrado, seta à direita */
+/* Botão padrão totalmente arredondado (pill): ícone à esquerda,
+   texto centrado e seta à direita */
 .botao {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 62px;
-  padding: 12px 16px;
+  min-height: 64px;
+  padding: 11px 18px;
   background: var(--botao);
   border: 1.5px solid var(--botao-borda);
-  border-radius: 18px;
+  border-radius: 999px;
   color: var(--texto);
   text-decoration: none;
   transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
@@ -210,7 +213,7 @@ body {
 /* ---------- Cartão de destaque: agendar exame de vista ---------- */
 .destaque {
   background: linear-gradient(150deg, #F52731, var(--vermelho) 45%, var(--vermelho-escuro));
-  border-radius: 22px;
+  border-radius: 30px;
   padding: 20px 16px 16px;
   color: var(--destaque-texto);
   box-shadow: 0 16px 34px rgba(237, 28, 36, .35);
@@ -218,23 +221,24 @@ body {
 }
 .destaque .olho { width: 34px; height: 34px; margin: 0 auto 8px; display: block; }
 .destaque h2 {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 1.45rem;
-  font-weight: 700;
+  font-family: "Caprasimo", Georgia, serif;
+  font-size: 1.58rem;
+  font-weight: 400;
+  letter-spacing: .01em;
   line-height: 1.2;
 }
 .destaque p { font-size: .93rem; color: #FFE3E4; margin: 6px 8px 16px; line-height: 1.45; }
 
-/* Botões brancos de cada loja dentro do cartão de destaque */
+/* Botões brancos e totalmente arredondados (pill) de cada loja */
 .destaque .botao-loja {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 60px;
-  padding: 11px 16px;
+  min-height: 62px;
+  padding: 10px 18px;
   margin-top: 10px;
   background: #FFFFFF;
-  border-radius: 16px;
+  border-radius: 999px;
   color: #8F0A10;
   text-decoration: none;
   transition: transform .18s ease, box-shadow .18s ease;
@@ -248,7 +252,7 @@ body {
 .destaque .botao-loja .complemento { color: #9A4A4E; }
 .destaque .botao-loja .seta { color: #C98A8D; }
 
-/* ---------- Rodapé: marcas em dourado + crédito ---------- */
+/* ---------- Rodapé: marcas brancas sobre faixa escura + crédito ---------- */
 .rodape { margin-top: 26px; }
 .marcas {
   background: var(--rodape-fundo);
@@ -260,7 +264,7 @@ body {
   font-weight: 800;
   letter-spacing: .18em;
   text-transform: uppercase;
-  color: #C9A86A;
+  color: #FFFFFF;
   margin-bottom: 12px;
 }
 .marcas .logos {
@@ -288,3 +292,26 @@ body {
   padding: 6px 2px;
 }
 .credito a:hover { color: var(--vermelho); }
+
+/* ---------- Aviso rápido (toast) — usado se o link do site ainda for "#" ---------- */
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  transform: translate(-50%, 16px);
+  background: #241114;
+  color: #FFFFFF;
+  font-size: .92rem;
+  font-weight: 700;
+  padding: 13px 20px;
+  border-radius: 999px;
+  width: max-content;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+  z-index: 10;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+.aviso.visivel { opacity: 1; transform: translate(-50%, 0); }

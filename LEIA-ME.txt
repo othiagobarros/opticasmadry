@@ -17,16 +17,16 @@ assets/img/albuns/ .... site: fotos dos álbuns (femininos, masculinos,
                         infantil e sol)
 assets/logo/ .......... site: logo, logo branca (rodapé), favicon,
                         prévia de compartilhamento (og-image.jpg,
-                        1200x630) e logos das marcas da faixa
-                        (G'beyou e Gullfoss)
+                        1200x630) e logos BRANCAS das marcas da
+                        faixa (G'beyou e Gullfoss)
 
 links/index.html ...... página de links: textos, botões e links
 links/css/style.css ... página de links: estilos (cores, botões)
 links/js/main.js ...... página de links: script (hoje só comentado;
                         os botões são links diretos)
 links/assets/ ......... página de links: capa, logo, favicon,
-                        prévia de compartilhamento e logos das
-                        marcas (G'beyou e Gullfoss)
+                        prévia de compartilhamento e logos
+                        BRANCAS das marcas (G'beyou e Gullfoss)
 
 Todos os códigos — do site e da página de links — estão
 comentados em português, seção por seção e função por função,
@@ -80,6 +80,9 @@ Fotos:
 Cores e fontes:
 - Site: css/style.css (comece pela seção 1, variáveis).
 - Links: links/css/style.css (variáveis no topo).
+- Fontes dos dois: Caprasimo nos textos maiores (parecida
+  com a fonte da logo) e DM Sans nos textos corridos.
+  Todos os botões são arredondados (pill).
 
 FORMULÁRIO DE AGENDAMENTO (SITE)
 --------------------------------

@@ -1,13 +1,24 @@
 /* ==========================================================
    SCRIPT — PÁGINA DE LINKS ÓTICAS MADRY
-   ----------------------------------------------------------
-   Hoje a página não precisa de JavaScript: todos os botões
-   são links diretos (WhatsApp, site, Instagram e mapas) e o
-   botão "Ver o site completo" aponta para "../" (a raiz do
-   mesmo domínio, onde fica o site).
-
-   Este arquivo fica mantido — e já incluído no index.html —
-   para qualquer ajuste futuro (ex.: animação ou contagem de
-   cliques) entrar aqui, comentado por função, sem precisar
-   mexer na estrutura da página.
+   Única função: enquanto o botão "Ver o site completo"
+   estiver com href="#" (link final ainda não definido),
+   mostrar um aviso simpático em vez de não fazer nada.
+   Quando o link real for colocado, este aviso some sozinho.
    ========================================================== */
+(function () {
+  var linkSite = document.getElementById("link-site");
+  var aviso = document.getElementById("aviso");
+  var temporizador = null;
+
+  linkSite.addEventListener("click", function (evento) {
+    // Se o href ainda for "#", bloqueia o clique e mostra o aviso
+    if (linkSite.getAttribute("href") === "#") {
+      evento.preventDefault();
+      aviso.classList.add("visivel");
+      clearTimeout(temporizador);
+      temporizador = setTimeout(function () {
+        aviso.classList.remove("visivel");
+      }, 3400);
+    }
+  });
+})();
